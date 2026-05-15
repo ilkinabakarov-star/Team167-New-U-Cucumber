@@ -10,6 +10,8 @@ import org.junit.runner.RunWith;
         features = "src/test/resources/Features",
         glue = {"stepDefinitions"},
         tags = "@006",
+        //tags = "@006",
+        //tags = "@006",
         dryRun =false
 
 
