@@ -63,7 +63,7 @@ Proje kapsamında test edilecek kullanıcı hikayeleri ve sorumlu paydaşlar aş
 | **US_024** | Ödeme sayfası (Stripe), kart bilgileri ve sipariş onayı. | Highest | Tural  |
 | **US_025** | İade talebi (Return Request) oluşturma ve yönetme. | Medium | Ebru |
 | **US_026** | Wishlist sayfası yönetimi ve ürün kaldırma. | High | Arda |
-| **US_027** | Sepet (Shopping Cart) işlemleri, miktar güncelleme ve ödeme adımı. | Highest |  |
+| **US_027** | Sepet (Shopping Cart) işlemleri, miktar güncelleme ve ödeme adımı. | Highest | - |
 
 ## ⚙️ Kurulum ve Çalıştırma
 Projenin yerel ortamda kurulumu için lütfen **[KURULUM.MD](./KURULUM.MD)** dosyasındaki adımları takip edin.
