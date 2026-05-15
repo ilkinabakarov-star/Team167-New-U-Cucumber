@@ -42,28 +42,28 @@ Proje kapsamında test edilecek kullanıcı hikayeleri ve sorumlu paydaşlar aş
 | **US_003** | Kayıtsız kullanıcı ürün inceleme, özellik seçimi ve sepete ekleme. | High | - |
 | **US_004** | Ana sayfada "Categories" başlığı ve alt kategorilerin görüntülenmesi. | High | - |
 | **US_005** | Ana sayfada "Popular Brands" başlığı ve markaların görüntülenmesi. | High | - |
-| **US_006** | Şifremi unuttum süreci (OTP, E-mail/Telefon ile resetleme). | High | Senem |
-| **US_007** | Yeni kullanıcı kaydı (SignUp) formu ve validasyonlar. | Highest | Tunahan |
-| **US_008** | Kayıtlı kullanıcı girişi (SignIn), "Beni Hatırla" ve hata mesajları. | Highest | Onur |
-| **US_009** | Kategori menüsü (Men, Women, Junior) ve filtreleme ikonları. | High | Senem |
+| **US_006** | Şifremi unuttum süreci (OTP, E-mail/Telefon ile resetleme). | High |  |
+| **US_007** | Yeni kullanıcı kaydı (SignUp) formu ve validasyonlar. | Highest | T |
+| **US_008** | Kayıtlı kullanıcı girişi (SignIn), "Beni Hatırla" ve hata mesajları. | Highest |  |
+| **US_009** | Kategori menüsü (Men, Women, Junior) ve filtreleme ikonları. | High |  |
 | **US_010** | "Most Popular" menüsü, ürün listeleme ve "See All" fonksiyonu. | Medium | - |
 | **US_011** | Wishlist (Favori Listesi) oluşturma ve ürün ekleme. | Medium | - |
 | **US_012** | Ürün detay sayfası (Details, Videos, Review, Shipping&Return) kontrolleri. | Medium | - |
-| **US_013** | "Men" kategorisi özelindeki işlemler ve filtreleme. | High | Tunahan |
-| **US_014** | "Juniors" kategorisi özelindeki işlemler ve filtreleme. | Medium | Onur |
-| **US_015** | "Women" kategorisi özelindeki işlemler ve filtreleme. | Medium | Senem |
+| **US_013** | "Men" kategorisi özelindeki işlemler ve filtreleme. | High |  |
+| **US_014** | "Juniors" kategorisi özelindeki işlemler ve filtreleme. | Medium |  |
+| **US_015** | "Women" kategorisi özelindeki işlemler ve filtreleme. | Medium |  |
 | **US_016** | Kullanıcı Dashboard (Özet bilgiler, sipariş geçmişi) kontrolü. | Medium | - |
-| **US_017** | Adres yönetimi (Ekleme, Düzenleme, Silme). | High | Ramazan |
-| **US_018** | Sipariş geçmişi (Fatura görüntüleme, iptal işlemleri). | High | Senem |
-| **US_019** | Ödeme öncesi adres seçimi ve sipariş özeti (Shipping Info). | High | Ramazan |
+| **US_017** | Adres yönetimi (Ekleme, Düzenleme, Silme). | High |  |
+| **US_018** | Sipariş geçmişi (Fatura görüntüleme, iptal işlemleri). | High |  |
+| **US_019** | Ödeme öncesi adres seçimi ve sipariş özeti (Shipping Info). | High |  |
 | **US_020** | Dashboard üzerinden şifre değiştirme işlemi. | High | - |
 | **US_021** | Profil bilgilerini (İsim, Mail, Tel) düzenleme. | High | - |
 | **US_022** | Güvenli çıkış (Logout) işlemi. | Highest | - |
-| **US_023** | Kayıtsız kullanıcıların favori ekleme yaparken Login'e yönlendirilmesi. | Medium | Ahmet |
-| **US_024** | Ödeme sayfası (Stripe), kart bilgileri ve sipariş onayı. | Highest | Ahmet |
-| **US_025** | İade talebi (Return Request) oluşturma ve yönetme. | Medium | Ahmet |
-| **US_026** | Wishlist sayfası yönetimi ve ürün kaldırma. | High | Ahmet |
-| **US_027** | Sepet (Shopping Cart) işlemleri, miktar güncelleme ve ödeme adımı. | Highest | Ahmet |
+| **US_023** | Kayıtsız kullanıcıların favori ekleme yaparken Login'e yönlendirilmesi. | Medium |  |
+| **US_024** | Ödeme sayfası (Stripe), kart bilgileri ve sipariş onayı. | Highest |  |
+| **US_025** | İade talebi (Return Request) oluşturma ve yönetme. | Medium |  |
+| **US_026** | Wishlist sayfası yönetimi ve ürün kaldırma. | High |  |
+| **US_027** | Sepet (Shopping Cart) işlemleri, miktar güncelleme ve ödeme adımı. | Highest |  |
 
 ## ⚙️ Kurulum ve Çalıştırma
 Projenin yerel ortamda kurulumu için lütfen **[KURULUM.MD](./KURULUM.MD)** dosyasındaki adımları takip edin.
