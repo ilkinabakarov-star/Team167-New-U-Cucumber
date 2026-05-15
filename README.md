@@ -38,7 +38,7 @@ Proje kapsamında test edilecek kullanıcı hikayeleri ve sorumlu paydaşlar aş
 | ID | Tanım | Öncelik | Sorumlu |
 |:---|:---|:---:|:---|
 | **US_001** | Ana sayfaya erişim sağlanabilmeli. | Highest | Hüseyin |
-| **US_002** | Alt bar linkleri (Home, Category, Wishlist, Cart, Profile) ve arama kutusu kontrolü. | Medium | Samet  |
+| **US_002** | Alt bar linkleri (Home, Category, Wishlist, Cart, Profile) ve arama kutusu  | Medium | Samet  |
 | **US_003** | Kayıtsız kullanıcı ürün inceleme, özellik seçimi ve sepete ekleme. | High | Samet |
 | **US_004** | Ana sayfada "Categories" başlığı ve alt kategorilerin görüntülenmesi. | High | Hüseyin |
 | **US_005** | Ana sayfada "Popular Brands" başlığı ve markaların görüntülenmesi. | High | Nihan |
