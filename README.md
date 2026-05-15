@@ -43,7 +43,7 @@ Proje kapsamında test edilecek kullanıcı hikayeleri ve sorumlu paydaşlar aş
 | **US_004** | Ana sayfada "Categories" başlığı ve alt kategorilerin görüntülenmesi. | High | - |
 | **US_005** | Ana sayfada "Popular Brands" başlığı ve markaların görüntülenmesi. | High | - |
 | **US_006** | Şifremi unuttum süreci (OTP, E-mail/Telefon ile resetleme). | High |  |
-| **US_007** | Yeni kullanıcı kaydı (SignUp) formu ve validasyonlar. | Highest | T |
+| **US_007** | Yeni kullanıcı kaydı (SignUp) formu ve validasyonlar. | Highest |  |
 | **US_008** | Kayıtlı kullanıcı girişi (SignIn), "Beni Hatırla" ve hata mesajları. | Highest |  |
 | **US_009** | Kategori menüsü (Men, Women, Junior) ve filtreleme ikonları. | High |  |
 | **US_010** | "Most Popular" menüsü, ürün listeleme ve "See All" fonksiyonu. | Medium | - |
