@@ -37,32 +37,32 @@ Proje kapsamında test edilecek kullanıcı hikayeleri ve sorumlu paydaşlar aş
 
 | ID | Tanım | Öncelik | Sorumlu |
 |:---|:---|:---:|:---|
-| **US_001** | Ana sayfaya erişim sağlanabilmeli. | Highest | - |
-| **US_002** | Alt bar linkleri (Home, Category, Wishlist, Cart, Profile) ve arama kutusu kontrolü. | Medium | - |
-| **US_003** | Kayıtsız kullanıcı ürün inceleme, özellik seçimi ve sepete ekleme. | High | - |
-| **US_004** | Ana sayfada "Categories" başlığı ve alt kategorilerin görüntülenmesi. | High | - |
-| **US_005** | Ana sayfada "Popular Brands" başlığı ve markaların görüntülenmesi. | High | - |
-| **US_006** | Şifremi unuttum süreci (OTP, E-mail/Telefon ile resetleme). | High |  |
-| **US_007** | Yeni kullanıcı kaydı (SignUp) formu ve validasyonlar. | Highest |  |
-| **US_008** | Kayıtlı kullanıcı girişi (SignIn), "Beni Hatırla" ve hata mesajları. | Highest |  |
-| **US_009** | Kategori menüsü (Men, Women, Junior) ve filtreleme ikonları. | High |  |
-| **US_010** | "Most Popular" menüsü, ürün listeleme ve "See All" fonksiyonu. | Medium | - |
-| **US_011** | Wishlist (Favori Listesi) oluşturma ve ürün ekleme. | Medium | - |
-| **US_012** | Ürün detay sayfası (Details, Videos, Review, Shipping&Return) kontrolleri. | Medium | - |
-| **US_013** | "Men" kategorisi özelindeki işlemler ve filtreleme. | High |  |
-| **US_014** | "Juniors" kategorisi özelindeki işlemler ve filtreleme. | Medium |  |
-| **US_015** | "Women" kategorisi özelindeki işlemler ve filtreleme. | Medium |  |
-| **US_016** | Kullanıcı Dashboard (Özet bilgiler, sipariş geçmişi) kontrolü. | Medium | - |
-| **US_017** | Adres yönetimi (Ekleme, Düzenleme, Silme). | High |  |
-| **US_018** | Sipariş geçmişi (Fatura görüntüleme, iptal işlemleri). | High |  |
-| **US_019** | Ödeme öncesi adres seçimi ve sipariş özeti (Shipping Info). | High |  |
-| **US_020** | Dashboard üzerinden şifre değiştirme işlemi. | High | - |
-| **US_021** | Profil bilgilerini (İsim, Mail, Tel) düzenleme. | High | - |
-| **US_022** | Güvenli çıkış (Logout) işlemi. | Highest | - |
-| **US_023** | Kayıtsız kullanıcıların favori ekleme yaparken Login'e yönlendirilmesi. | Medium |  |
-| **US_024** | Ödeme sayfası (Stripe), kart bilgileri ve sipariş onayı. | Highest |  |
-| **US_025** | İade talebi (Return Request) oluşturma ve yönetme. | Medium |  |
-| **US_026** | Wishlist sayfası yönetimi ve ürün kaldırma. | High |  |
+| **US_001** | Ana sayfaya erişim sağlanabilmeli. | Highest | Hüseyin |
+| **US_002** | Alt bar linkleri (Home, Category, Wishlist, Cart, Profile) ve arama kutusu kontrolü. | Medium | Samet  |
+| **US_003** | Kayıtsız kullanıcı ürün inceleme, özellik seçimi ve sepete ekleme. | High | Samet |
+| **US_004** | Ana sayfada "Categories" başlığı ve alt kategorilerin görüntülenmesi. | High | Hüseyin |
+| **US_005** | Ana sayfada "Popular Brands" başlığı ve markaların görüntülenmesi. | High | Nihan |
+| **US_006** | Şifremi unuttum süreci (OTP, E-mail/Telefon ile resetleme). | High | İlkin |
+| **US_007** | Yeni kullanıcı kaydı (SignUp) formu ve validasyonlar. | Highest | Samet |
+| **US_008** | Kayıtlı kullanıcı girişi (SignIn), "Beni Hatırla" ve hata mesajları. | Highest | İlkin |
+| **US_009** | Kategori menüsü (Men, Women, Junior) ve filtreleme ikonları. | High | Tural |
+| **US_010** | "Most Popular" menüsü, ürün listeleme ve "See All" fonksiyonu. | Medium | Nihan |
+| **US_011** | Wishlist (Favori Listesi) oluşturma ve ürün ekleme. | Medium | ilkin |
+| **US_012** | Ürün detay sayfası (Details, Videos, Review, Shipping&Return) kontrolleri. | Medium | Tural |
+| **US_013** | "Men" kategorisi özelindeki işlemler ve filtreleme. | High | Nihan |
+| **US_014** | "Juniors" kategorisi özelindeki işlemler ve filtreleme. | Medium | Burak  |
+| **US_015** | "Women" kategorisi özelindeki işlemler ve filtreleme. | Medium | Ebru |
+| **US_016** | Kullanıcı Dashboard (Özet bilgiler, sipariş geçmişi) kontrolü. | Medium | Ahmet |
+| **US_017** | Adres yönetimi (Ekleme, Düzenleme, Silme). | High | Arda |
+| **US_018** | Sipariş geçmişi (Fatura görüntüleme, iptal işlemleri). | High | Ahmet |
+| **US_019** | Ödeme öncesi adres seçimi ve sipariş özeti (Shipping Info). | High | Ebru |
+| **US_020** | Dashboard üzerinden şifre değiştirme işlemi. | High | Ahmet |
+| **US_021** | Profil bilgilerini (İsim, Mail, Tel) düzenleme. | High | Burak |
+| **US_022** | Güvenli çıkış (Logout) işlemi. | Highest | Burak |
+| **US_023** | Kayıtsız kullanıcıların favori ekleme yaparken Login'e yönlendirilmesi. | Medium | Arda  |
+| **US_024** | Ödeme sayfası (Stripe), kart bilgileri ve sipariş onayı. | Highest | Tural  |
+| **US_025** | İade talebi (Return Request) oluşturma ve yönetme. | Medium | Ebru |
+| **US_026** | Wishlist sayfası yönetimi ve ürün kaldırma. | High | Arda |
 | **US_027** | Sepet (Shopping Cart) işlemleri, miktar güncelleme ve ödeme adımı. | Highest |  |
 
 ## ⚙️ Kurulum ve Çalıştırma
