@@ -34,13 +34,13 @@ public class HistoryPage {
         ReusableMethods.wait(3);
         String buttonName = "Profile";
         clickButtonByDescription(buttonName);
-        logger.info("Kullanici uzerinde " + " " + buttonName + "yazan butona tiklar");
+        logger.info("Kullanici uzerinde " + " " + buttonName + " yazan butona tiklar");
 
         // SignInButton
         ReusableMethods.wait(3);
         String buttonName2 = "Sign In";
         clickButtonByDescription(buttonName2);
-        logger.info("Kullanici uzerinde " + " " + buttonName2 + "yazan butona tiklar");
+        logger.info("Kullanici uzerinde " + " " + buttonName2 + " yazan butona tiklar");
 
         // phoneBox
         ReusableMethods.wait(3);
@@ -48,7 +48,7 @@ public class HistoryPage {
         phoneBox.click();
         phoneBox.clear();
         phoneBox.sendKeys(phoneNumber);
-        logger.info("Kullanici phoneBox kutusuna " + phoneNumber + "ile tanımlı telefon numarasini girer");
+        logger.info("Kullanici phoneBox kutusuna " + phoneNumber + " ile tanımlı telefon numarasini girer");
 
         // passwordBox
         Actions actions = new Actions(getAppiumDriver());
@@ -56,13 +56,13 @@ public class HistoryPage {
         actions.sendKeys(password).perform();
         ReusableMethods.wait(1);
         actions.sendKeys(Keys.TAB).perform();
-        logger.info("Kullanici passwordBox kutusuna " + password + "degerini girer");
+        logger.info("Kullanici passwordBox kutusuna " + password + " degerini girer");
 
         // signInButton
         ReusableMethods.wait(3);
         WebElement signInButton = getAppiumDriver().findElement(By.xpath("(//android.view.View[@content-desc=\"Sign In\"])[2]"));
         signInButton.click();
-        logger.info("Kullanici " + buttonName + "yazan butona tiklar");
+        logger.info("Kullanici " + buttonName + " yazan butona tiklar");
 
     }
 
