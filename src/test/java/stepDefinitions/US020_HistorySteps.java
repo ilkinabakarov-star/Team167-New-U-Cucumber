@@ -7,18 +7,17 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
-import page.HistoryPage;
-import utilities.OptionsMet;
 import utilities.ReusableMethods;
 import utils.LoggerHelper;
-
 import static page.HistoryPage.*;
 import static utilities.Driver.getAppiumDriver;
 import static utilities.OptionsMet.clickButtonByDescription;
 
+
 public class US020_HistorySteps {
 
-   public static AndroidDriver driver = (AndroidDriver) getAppiumDriver();
+     public static AndroidDriver driver = (AndroidDriver) getAppiumDriver();
+    // private AndroidDriver driver;
     LoggerHelper logger = new LoggerHelper();
 
     @Given("Kullanici test ortami olusturur")
@@ -33,6 +32,7 @@ public class US020_HistorySteps {
     @Given("Kullanici uzerinde {string} yazan butona tiklar")
     public void kullanici_uzerinde_yazan_butona_tiklar(String buttonName) {
 
+        //driver = (AndroidDriver) Driver.getAppiumDriver();
         // todo buttonIsmi belli ise tiklama
         ReusableMethods.wait(3);
         clickButtonByDescription(buttonName);
@@ -81,11 +81,5 @@ public class US020_HistorySteps {
         logger.info("Kullanici " + phoneNumber + " ve " + password + " degerleri ile giris yapar");
 
     }
-
-
-
-
-
-
 
 }

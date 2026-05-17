@@ -13,7 +13,9 @@ import org.junit.runner.RunWith;
         },
         features = "src/test/resources/Features",
         glue = {"stepDefinitions"},
-        tags = "@preCondition3ChangePassword",
+        //tags = "@preCondition3ChangePassword",
+        tags="@preCondition4ChangePassword",
+
         dryRun = false,
         publish = true
 )
