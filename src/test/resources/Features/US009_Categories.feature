@@ -6,8 +6,8 @@ Feature: US_009 Kategoriler Basligi Altinda Tum Kategorilerin Gorunurlugu
   #
   # Acceptance Criteria:
   #   AC1 - Ana sayfa navbarinda Category ikonu gorunur ve aktif olmali
-  #   AC2 - Men, Women, Junior basliklari gorunur ve aktif olmali
-  #   AC3 - Filtreleme ikonlari aktif olmalidir
+  #   AC2 - Men, Women, Juniors basliklari gorunur ve aktif olmali
+  #   AC3 - Her kategori sayfasinda filtreleme ikonu gorunur ve aktif olmali
   #
   # Priority: High
   # Author : Tural
@@ -15,21 +15,40 @@ Feature: US_009 Kategoriler Basligi Altinda Tum Kategorilerin Gorunurlugu
   Background: Kullanici uygulamayi acar
     * Kullanici sürücü ayarlarini yapar
 
-  @US009 @TC01 @AC1
-  Scenario: TC01 - Ana sayfa navbarinda Category ikonunun gorunur ve aktif oldugu dogrulanir
-    Then  Kullanici bottom navbarda "Category" ikonunun gorunur ve aktif oldugunu dogrular
-    And   Kullanici surucuyu kapatir
+  @US009 @Categories
+  Scenario: Kullanici giris yaptiktan sonra Category sayfasinda tum kategorilerin ve filtreleme ikonlarinin gorunur ve aktif oldugunu dogrular
+    # Login
+    Given Kullanici email "tural.team167@querycart.com" ve sifre "Query.0513" ile sisteme giris yapar
 
-  @US009 @TC02 @AC2
-  Scenario: TC02 - Category sayfasinda Men, Women, Juniors basliklarinin gorunur ve aktif oldugu dogrulanir
-    Given Kullanici bottom navbardan "Category" ikonuna tiklar
-    Then  Kullanici "Men" basliginin gorunur ve aktif oldugunu dogrular
-    And   Kullanici "Women" basliginin gorunur ve aktif oldugunu dogrular
-    And   Kullanici "Juniors" basliginin gorunur ve aktif oldugunu dogrular
-    And   Kullanici surucuyu kapatir
+    # AC1 - Ana sayfa navbarinda Category ikonu
+    Then  Kullanici bottom navbarda Category ikonunun gorunur ve aktif oldugunu dogrular
 
-  @US009 @TC03 @AC3
-  Scenario: TC03 - Category sayfasinda filtreleme ikonlarinin gorunur ve aktif oldugu dogrulanir
-    Given Kullanici bottom navbardan "Category" ikonuna tiklar
-    Then  Kullanici filtreleme ikonunun gorunur ve aktif oldugunu dogrular
+    # Category sayfasini ac
+    When  Kullanici bottom navbardan Category ikonuna tiklar
+
+    # AC2 - Men, Women, Juniors basliklari gorunur ve aktif
+    Then  Kullanici Men, Women ve Juniors basliklarinin gorunur ve aktif oldugunu dogrular
+
+    # AC3 - Men kategorisi: Filtre ikonu kontrolu
+    When  Kullanici "Men" kategorisine tiklar
+    Then  Kullanici acilan sayfada filtreleme ikonunun gorunur ve aktif oldugunu dogrular
+    And   Kullanici filtreleme ikonuna tiklar
+    And   Kullanici geri tusu ile filtre panelinden cikar
+    And   Kullanici geri tusu ile kategori ana sayfasina doner
+
+    # AC3 - Women kategorisi: Filtre ikonu kontrolu
+    When  Kullanici "Women" kategorisine tiklar
+    Then  Kullanici acilan sayfada filtreleme ikonunun gorunur ve aktif oldugunu dogrular
+    And   Kullanici filtreleme ikonuna tiklar
+    And   Kullanici geri tusu ile filtre panelinden cikar
+    And   Kullanici geri tusu ile kategori ana sayfasina doner
+
+    # AC3 - Juniors kategorisi: Filtre ikonu kontrolu
+    When  Kullanici "Juniors" kategorisine tiklar
+    Then  Kullanici acilan sayfada filtreleme ikonunun gorunur ve aktif oldugunu dogrular
+    And   Kullanici filtreleme ikonuna tiklar
+    And   Kullanici geri tusu ile filtre panelinden cikar
+    And   Kullanici geri tusu ile kategori ana sayfasina doner
+
+    # Cleanup
     And   Kullanici surucuyu kapatir

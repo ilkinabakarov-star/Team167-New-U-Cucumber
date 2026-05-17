@@ -13,7 +13,7 @@ import org.junit.runner.RunWith;
         },
         features = "src/test/resources/Features",
         glue = {"stepDefinitions"},
-        tags = "@US11",
+        tags = "@US024",
         dryRun = false,
         publish = true
 )
