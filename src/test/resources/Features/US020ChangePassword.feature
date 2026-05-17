@@ -29,3 +29,12 @@
       Examples:
         | phoneNumber | password    |
         | 1661676667  | Query.2026!|
+
+
+    @preCondition4ChangePassword
+    Scenario Outline: POZTIVE --> LoginTest
+      * Kullanici test ortami olusturur
+      * Kullanici "<phoneNumber>" ve "<password>" degerleri ile giris yapar
+      Examples:
+        | phoneNumber | password    |
+        | 1661676667  | Query.2026! |
