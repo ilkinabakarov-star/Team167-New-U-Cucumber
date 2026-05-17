@@ -1,6 +1,5 @@
 package page;
 
-import io.appium.java_client.AppiumBy;
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.WebElement;
@@ -8,14 +7,13 @@ import org.openqa.selenium.support.PageFactory;
 import utilities.Driver;
 
 import java.time.Duration;
-import java.util.List;
 
 /**
  * US009 - Kategoriler Sayfasi Page Object
  *
- * Bu sayfa, ana sayfa bottom navbar'daki Category ikonuna tiklandiginda
- * acilan sayfayi temsil eder. Men, Women, Juniors basliklari ve her birinin
- * yanindaki kategori ikonlari burada bulunur.
+ * User Story:
+ *   Bir kullanici olarak Kategoriler basligi altinda sitede bulunan
+ *   tum kategorileri gorebilmek istiyorum.
  *
  * @author Tural
  */
@@ -28,62 +26,62 @@ public class US009Page {
         );
     }
 
-    // ===== BOTTOM NAVBAR =====
-
-    /** Bottom navbar'daki Category ikonu (ana sayfada gorunur) */
-    @AndroidFindBy(accessibility = "Category")
-    public WebElement categoryNavIcon;
-
-    /** Bottom navbar'daki Home ikonu */
-    @AndroidFindBy(accessibility = "Home")
-    public WebElement homeNavIcon;
-
-    /** Bottom navbar'daki Wishlist ikonu */
-    @AndroidFindBy(accessibility = "Wishlist")
-    public WebElement wishlistNavIcon;
+    // ===== LOGIN AKIS ELEMENTLERI =====
 
     /** Bottom navbar'daki Profile ikonu */
     @AndroidFindBy(accessibility = "Profile")
     public WebElement profileNavIcon;
 
-    // ===== CATEGORY SAYFASI BASLIKLAR =====
+    /** Profile sayfasindaki Sign In butonu (ilk gorulen) */
+    @AndroidFindBy(xpath = "//android.view.View[@content-desc='Sign In']")
+    public WebElement signInButtonFirst;
 
-    /** Category sayfasindaki Men basligi */
+    /** "Use Email Instead" butonu - telefon modu icin */
+    @AndroidFindBy(xpath = "//android.view.View[@content-desc='*Use Email Instead']")
+    public WebElement useEmailInsteadButton;
+
+    /** Email input - "Email" label'inin yanindaki EditText */
+    @AndroidFindBy(xpath = "//android.view.View[@content-desc='Email']/following-sibling::android.widget.EditText[1]")
+    public WebElement emailInput;
+
+    /** Password input - "Password" label'inin yanindaki EditText */
+    @AndroidFindBy(xpath = "//android.view.View[@content-desc='Password']/following-sibling::android.widget.EditText[1]")
+    public WebElement passwordInput;
+
+    /** Login formundaki Sign In submit butonu */
+    @AndroidFindBy(xpath = "(//android.view.View[@content-desc='Sign In'])[2]")
+    public WebElement signInSubmitButton;
+
+    // ===== BOTTOM NAVBAR (AC1) =====
+
+    /** Bottom navbar'daki Category ikonu */
+    @AndroidFindBy(accessibility = "Category")
+    public WebElement categoryNavIcon;
+
+    // ===== CATEGORY SAYFASI BASLIKLAR (AC2) =====
+
     @AndroidFindBy(accessibility = "Men")
     public WebElement menTitle;
 
-    /** Category sayfasindaki Women basligi */
     @AndroidFindBy(accessibility = "Women")
     public WebElement womenTitle;
 
-    /** Category sayfasindaki Juniors basligi */
     @AndroidFindBy(accessibility = "Juniors")
     public WebElement juniorsTitle;
 
-    // ===== CATEGORY SAYFASI IKONLAR (filtreleme/secim ikonlari) =====
+    // ===== FILTRE IKONU (AC3) =====
 
     /**
-     * Men basliginin yanindaki kategori ikonu.
-     * Tree yapisina gore Men View'inin kardesi olan ImageView.
+     * Filtreleme ikonu - bounds tabanli locator.
+     *
+     * Aciklama:
+     *   Uygulama Flutter ile yazildigi icin elementlere content-desc atanmamis.
+     *   Sayfa degisse bile ikonun ekrandaki konumu (bounds) ve hiyerarsideki
+     *   sirasi (index) sabit kaldigi icin bu en sagla locator.
+     *   Sadece gecici elementId degisiyor.
+     *
+     *   Men, Women, Juniors sayfalarinin uchunde de ayni bounds'da bulunur.
      */
-    @AndroidFindBy(xpath = "//android.view.View[@content-desc='Men']/following-sibling::android.widget.ImageView[1]")
-    public WebElement menIcon;
-
-    /** Women basliginin yanindaki kategori ikonu */
-    @AndroidFindBy(xpath = "//android.view.View[@content-desc='Women']/following-sibling::android.widget.ImageView[1]")
-    public WebElement womenIcon;
-
-    /** Juniors basliginin yanindaki kategori ikonu */
-    @AndroidFindBy(xpath = "//android.view.View[@content-desc='Juniors']/following-sibling::android.widget.ImageView[1]")
-    public WebElement juniorsIcon;
-
-    /**
-     * Category sayfasindaki tum kategori secim ikonlarini liste olarak doner.
-     * AC: "Filtreleme ikonlari aktif olmalidir" - hepsini topluca dogrulamak icin.
-     */
-    public List<WebElement> getAllCategoryIcons() {
-        return Driver.getAppiumDriver().findElements(
-                AppiumBy.xpath("//android.view.View[@content-desc='Men' or @content-desc='Women' or @content-desc='Juniors']/following-sibling::android.widget.ImageView[1]")
-        );
-    }
+    @AndroidFindBy(xpath = "//android.widget.ImageView[@bounds='[1454,266][1529,340]']")
+    public WebElement filterIcon;
 }
