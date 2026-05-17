@@ -70,9 +70,9 @@ public class QueryCardPage {
     public WebElement wishquant;
 
 
-    public void Login(String phoneNumber, String password) {
+    public void Login(String email, String password) {
         Actions actions = new Actions(getAppiumDriver());
-        phoneTextBoxClickAndSendKeys(ConfigReader.getProperty(phoneNumber));
+        phoneTextBoxClickAndSendKeys(ConfigReader.getProperty(email));
         // Telefon numarası alanından sonra Tab ile şifre alanına geç
         actions.sendKeys(Keys.TAB).perform();
         actions.sendKeys(ConfigReader.getProperty(password)).perform();
@@ -97,6 +97,12 @@ public class QueryCardPage {
     public void signInLoginClick() {
         assertTrue(signInLoginButton.isDisplayed());
         signInLoginButton.click();
+    }
+
+    public void RememberMeCheckBox(String RememberMeCheckBox) {
+        assertTrue(rememberMeCheckBox.isDisplayed());
+        assertTrue(rememberMeCheckBox.isEnabled());
+        rememberMeCheckBox.click();
     }
 
     public void ForgetPasswordPhoneBox(String phoneNumber) {
@@ -186,8 +192,8 @@ public class QueryCardPage {
 
 
     //24
-    @AndroidFindBy(uiAutomator = "new UiSelector().description(\"Flower Print Foil T-shirt\n" +
-            "0 (0  Reviews)\n" +
+    @AndroidFindBy(uiAutomator = "new UiSelector().description(\"Flower Print Foil T-shirt\\n" +
+            "0 (0  Reviews)\\n" +
             "$65.00\")")
     public WebElement firstElementOfMostPopuler;
     @AndroidFindBy(uiAutomator = "new UiSelector().description(\"L\")")

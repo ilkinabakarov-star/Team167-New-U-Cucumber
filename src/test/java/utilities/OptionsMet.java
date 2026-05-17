@@ -71,7 +71,6 @@ public class OptionsMet {
                 "new UiSelector().description(\"" + description + "\")"));
         button.click();
     }
-
     public static void clickAndSendKeys(WebElement element, String context) {
         assertTrue(element.isDisplayed());
         element.click();

@@ -26,8 +26,7 @@ public class Driver {
                     options.setPlatformName("Android").setAutomationName("UiAutomator2");
                     options.setAppPackage("com.wise.querycart");
                     options.setAppActivity("com.wise.querycart.MainActivity");
-                   // options.setUdid(ConfigReader.getProperty("udid"));// todo config de bos birakirsaniz platformName uyan her makinada çalışır
-                    options.setUdid(ConfigReader.getProperty("myPhoneSetUdId"));
+                    options.setUdid(ConfigReader.getProperty("udid"));// todo config de bos birakirsaniz platformName uyan her makinada çalışır
                     options.setNoReset(false);
                     options.autoGrantPermissions();
                     options.setNewCommandTimeout(Duration.ofMinutes(20));

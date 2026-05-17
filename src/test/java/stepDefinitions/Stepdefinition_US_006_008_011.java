@@ -1,10 +1,16 @@
 package stepDefinitions;
 
+import io.appium.java_client.android.AndroidDriver;
 import io.cucumber.java.en.Given;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.remote.RemoteWebElement;
 import page.QueryCardPage;
+import page.WishListPage;
 import utilities.OptionsMet;
 import utilities.ReusableMethods;
+
+import java.util.Map;
 
 import static utilities.Driver.getAppiumDriver;
 import static utilities.Driver.quitAppiumDriver;
@@ -13,9 +19,11 @@ public class Stepdefinition_US_006_008_011 extends OptionsMet {
 
     QueryCardPage card=new QueryCardPage();
     Actions actions = new Actions(getAppiumDriver());
+    AndroidDriver driver= (AndroidDriver) getAppiumDriver();
+    WishListPage wishListPage = new WishListPage();
 
 
-    static String categoryName;
+
     static String popularBrandName;
     static String productName;
 
@@ -29,7 +37,15 @@ public class Stepdefinition_US_006_008_011 extends OptionsMet {
     public void user_clicks_the_button_with_description(String description) {
         ReusableMethods.wait(6);
         clickButtonByDescription(description);
+
     }
+    @Given("User clicks tap coordinates {int}, {int} Remember me Checkbox.")
+    public void user_clicks_tap_coordinates_remember_me_checkbox(Integer x, Integer y) {
+        ReusableMethods.wait(1);
+        OptionsMet.touchDown(x, y);
+        ReusableMethods.wait(1);
+    }
+
 
     @Given("Verifies that the text {string} is displayed on the screen.")
     public void verifies_that_the_text_is_displayed_on_the_screen(String name) {
@@ -58,7 +74,37 @@ public class Stepdefinition_US_006_008_011 extends OptionsMet {
     @Given("Driver turns off.")
     public void driver_turns_off() {
         quitAppiumDriver();
+
+    }
+
+    @Given("As a user muss be wrong {string} phone and wrong {string} password Login.")
+    public void as_a_user_muss_be_phone_and_password_login(String email, String password) {
+        card.hataliLogin(email, password);
+
+    }
+
+    @Given("As a user muss be {string} phone and {string} password Login..")
+    public void as_a_user_muss_be_email_and_password_login(String email, String password) {
+        card.Login(email, password);
+
+    }
+
+    @Given("User clicks tap coordinates {int}, {int}.")
+    public void user_clicks_tap_coordinates(Integer x, Integer y) {
+        ReusableMethods.wait(1);
+        OptionsMet.touchDown(x, y);
+        ReusableMethods.wait(1);
+
+    }
+
+    @Given("As a user muss be {string} phone and {string} password Login.")
+    public void as_a_user_muss_be_phone_and_password_login_(String phoneNumber, String password) {
+        wishListPage.phoneNumberSendTextBox(phoneNumber, password);
+
     }
 
 
+
 }
+
+

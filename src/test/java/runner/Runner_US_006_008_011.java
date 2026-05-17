@@ -9,9 +9,11 @@ import org.junit.runner.RunWith;
                 "json:target/cucumber.json",},
         features = "src/test/resources/Features",
         glue = {"stepDefinitions"},
-        tags = "@006",
         //tags = "@006",
-        //tags = "@006",
+        //tags = "@008V1",
+        //tags = "@008V2",
+        //tags = "@008V3",
+        tags = "@008V4",
         dryRun =false
 
 
