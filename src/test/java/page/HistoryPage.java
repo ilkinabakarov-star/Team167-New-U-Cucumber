@@ -27,15 +27,14 @@ public class HistoryPage {
     }
     public static AndroidDriver driver= (AndroidDriver) getAppiumDriver();
 
-    // //android.widget.FrameLayout[@resource-id="android:id/content"]/android.widget.FrameLayout/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.widget.EditText[1]
-    // (//android.view.View[@content-desc="Sign In"])[2]
+
 
     public static void loginWithPhoneNumber(String phoneNumber, String password){
 
 
-        // PROFİLE BUTONU
+        // profileButton
         ReusableMethods.wait(3);
-        // todo buttonIsmi belli ise tiklama
+
         String buttonName = "Profile";
         clickButtonByDescription(buttonName);
         logger.info("Kullanici uzerinde " + " " + buttonName + "yazan butona tiklar");
@@ -43,29 +42,27 @@ public class HistoryPage {
 
         // SignInButton
         ReusableMethods.wait(3);
-        // todo buttonIsmi belli ise tiklama
         String buttonName2 = "Sign In";
         clickButtonByDescription(buttonName2);
         logger.info("Kullanici uzerinde " + " " + buttonName2 + "yazan butona tiklar");
 
+        // phoneBox
         ReusableMethods.wait(3);
-
-        // //android.widget.FrameLayout[@resource-id="android:id/content"]/android.widget.FrameLayout/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.widget.EditText[1]
         WebElement phoneBox = getAppiumDriver().findElement(By.xpath(phoneBoxXpath));
         phoneBox.click();
         phoneBox.clear();
         phoneBox.sendKeys(phoneNumber);
         logger.info("Kullanici phoneBox kutusuna " + phoneNumber + "ile tanımlı telefon numarasini girer");
 
+        // passwordBox
         Actions actions = new Actions(getAppiumDriver());
         actions.sendKeys(Keys.TAB).perform();
         actions.sendKeys(password).perform();
         ReusableMethods.wait(1);
         actions.sendKeys(Keys.TAB).perform();
-
         logger.info("Kullanici passwordBox kutusuna " + password + "degerini girer");
 
-
+        // signInButton
         ReusableMethods.wait(3);
         WebElement signInButton = getAppiumDriver().findElement(By.xpath("(//android.view.View[@content-desc=\"Sign In\"])[2]"));
         signInButton.click();
