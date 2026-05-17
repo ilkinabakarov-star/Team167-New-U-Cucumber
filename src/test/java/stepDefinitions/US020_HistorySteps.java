@@ -21,7 +21,6 @@ public class US020_HistorySteps {
    public static AndroidDriver driver = (AndroidDriver) getAppiumDriver();
     LoggerHelper logger = new LoggerHelper();
 
-
     @Given("Kullanici test ortami olusturur")
     public void kullanici_test_ortami_olusturur() {
 
@@ -39,6 +38,7 @@ public class US020_HistorySteps {
         clickButtonByDescription(buttonName);
         logger.info("Kullanici uzerinde " + " " + buttonName + "yazan butona tiklar");
     }
+
     @Given("Kullanici phoneBox kutusuna {string} ile tanımlı telefon numarasini girer")
     public void kullanici_phone_box_kutusuna_ile_tanımlı_telefon_numarasini_girer(String phoneNumber) {
 
@@ -50,6 +50,7 @@ public class US020_HistorySteps {
         logger.info("Kullanici phoneBox kutusuna " + phoneNumber + "ile tanımlı telefon numarasini girer");
 
     }
+
     @Given("Kullanici passwordBox kutusuna {string} degerini girer")
     public void kullanici_password_box_kutusuna_degerini_girer(String password) {
 
@@ -62,6 +63,7 @@ public class US020_HistorySteps {
 
 
     }
+
     @Given("Kullanici {string} yazan butona tiklar")
     public void kullanici_yazan_butona_tiklar(String buttonName) {
 
@@ -71,7 +73,6 @@ public class US020_HistorySteps {
         logger.info("Kullanici " + buttonName + "yazan butona tiklar");
 
     }
-
 
     @When("Kullanici {string} ve {string} degerleri ile giris yapar")
     public void kullaniciVeDegerleriIleGirisYapar(String phoneNumber, String password ) {

@@ -20,25 +20,21 @@ public class HistoryPage {
     static LoggerHelper logger = new  LoggerHelper();
 
     public static final String phoneBoxXpath= "//android.widget.FrameLayout[@resource-id=\"android:id/content\"]/android.widget.FrameLayout/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.widget.EditText[1]";
-    public static final String signInButtonXpath= "(//android.view.View[@content-desc=\"Sign In\"])[2]";
 
     public HistoryPage() {
         PageFactory.initElements(new AppiumFieldDecorator(getAppiumDriver(), Duration.ofSeconds(15)), this);
     }
-    public static AndroidDriver driver= (AndroidDriver) getAppiumDriver();
 
+    public static AndroidDriver driver= (AndroidDriver) getAppiumDriver();
 
 
     public static void loginWithPhoneNumber(String phoneNumber, String password){
 
-
         // profileButton
         ReusableMethods.wait(3);
-
         String buttonName = "Profile";
         clickButtonByDescription(buttonName);
         logger.info("Kullanici uzerinde " + " " + buttonName + "yazan butona tiklar");
-
 
         // SignInButton
         ReusableMethods.wait(3);
@@ -68,55 +64,6 @@ public class HistoryPage {
         signInButton.click();
         logger.info("Kullanici " + buttonName + "yazan butona tiklar");
 
-
-
-
-
-
-
-
-
-
-
-
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 }
