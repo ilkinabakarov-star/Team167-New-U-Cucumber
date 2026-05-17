@@ -37,6 +37,7 @@ public class US020_HistorySteps {
         ReusableMethods.wait(3);
         clickButtonByDescription(buttonName);
         logger.info("Kullanici uzerinde " + " " + buttonName + "yazan butona tiklar");
+
     }
 
     @Given("Kullanici phoneBox kutusuna {string} ile tanımlı telefon numarasini girer")
@@ -60,7 +61,6 @@ public class US020_HistorySteps {
         ReusableMethods.wait(1);
         actions.sendKeys(Keys.TAB).perform();
         logger.info("Kullanici passwordBox kutusuna " + password + "degerini girer");
-
 
     }
 
