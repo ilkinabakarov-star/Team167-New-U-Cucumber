@@ -36,7 +36,7 @@ public class US020_HistorySteps {
         // todo buttonIsmi belli ise tiklama
         ReusableMethods.wait(3);
         clickButtonByDescription(buttonName);
-        logger.info("Kullanici uzerinde " + " " + buttonName + "yazan butona tiklar");
+        logger.info("Kullanici uzerinde " + " " + buttonName + " yazan butona tiklar");
 
     }
 
@@ -48,7 +48,7 @@ public class US020_HistorySteps {
         phoneBox.click();
         phoneBox.clear();
         phoneBox.sendKeys(phoneNumber);
-        logger.info("Kullanici phoneBox kutusuna " + phoneNumber + "ile tanımlı telefon numarasini girer");
+        logger.info("Kullanici phoneBox kutusuna " + phoneNumber + " ile tanımlı telefon numarasini girer");
 
     }
 
@@ -60,7 +60,7 @@ public class US020_HistorySteps {
         actions.sendKeys(password).perform();
         ReusableMethods.wait(1);
         actions.sendKeys(Keys.TAB).perform();
-        logger.info("Kullanici passwordBox kutusuna " + password + "degerini girer");
+        logger.info("Kullanici passwordBox kutusuna " + password + " degerini girer");
 
     }
 
@@ -70,7 +70,7 @@ public class US020_HistorySteps {
         ReusableMethods.wait(3);
         WebElement signInButton = getAppiumDriver().findElement(By.xpath("(//android.view.View[@content-desc=\"Sign In\"])[2]"));
         signInButton.click();
-        logger.info("Kullanici " + buttonName + "yazan butona tiklar");
+        logger.info("Kullanici " + buttonName + " yazan butona tiklar");
 
     }
 
@@ -78,6 +78,8 @@ public class US020_HistorySteps {
     public void kullaniciVeDegerleriIleGirisYapar(String phoneNumber, String password ) {
 
         loginWithPhoneNumber(phoneNumber, password);
+        logger.info("Kullanici " + phoneNumber + " ve " + password + " degerleri ile giris yapar");
+
 
     }
 }
