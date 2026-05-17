@@ -58,6 +58,10 @@ logs
 ###Documents###
 /Documents/
 
+###runnerClass#
+src/test/java/runner/Runner.java
+
+
 
 
 
