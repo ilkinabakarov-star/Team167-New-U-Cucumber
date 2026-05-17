@@ -80,6 +80,12 @@ public class US020_HistorySteps {
         loginWithPhoneNumber(phoneNumber, password);
         logger.info("Kullanici " + phoneNumber + " ve " + password + " degerleri ile giris yapar");
 
-
     }
+
+
+
+
+
+
+
 }
