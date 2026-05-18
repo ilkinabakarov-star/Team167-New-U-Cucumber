@@ -10,7 +10,8 @@ import java.net.URL;
 import java.time.Duration;
 
 
-public class Driver {
+public class
+Driver {
     private Driver() {
     }
 
