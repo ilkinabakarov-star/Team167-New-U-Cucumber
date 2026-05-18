@@ -1,8 +1,10 @@
 package stepDefinitions;
 
+import io.appium.java_client.MobileBy;
 import io.appium.java_client.android.AndroidDriver;
 import io.cucumber.java.en.Given;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.RemoteWebElement;
 import page.QueryCardPage;
@@ -12,6 +14,7 @@ import utilities.ReusableMethods;
 
 import java.util.Map;
 
+import static org.junit.Assert.assertTrue;
 import static utilities.Driver.getAppiumDriver;
 import static utilities.Driver.quitAppiumDriver;
 
@@ -79,13 +82,13 @@ public class Stepdefinition_US_006_008_011 extends OptionsMet {
 
     @Given("As a user muss be wrong {string} phone and wrong {string} password Login.")
     public void as_a_user_muss_be_phone_and_password_login(String email, String password) {
-        card.hataliLogin(email, password);
+        wishListPage.hataliLogin(email, password);
 
     }
 
     @Given("As a user muss be {string} phone and {string} password Login..")
     public void as_a_user_muss_be_email_and_password_login(String email, String password) {
-        card.Login(email, password);
+        wishListPage.Login(email, password);
 
     }
 
@@ -103,6 +106,19 @@ public class Stepdefinition_US_006_008_011 extends OptionsMet {
 
     }
 
+    @Given("User verifies the {string} button is viewable and clickable.")
+    public void user_verifies_the_button_is_viewable_and_clickable(String text) {
+
+        // OptionsMet.viewAndClick(text);
+        AndroidDriver driver = (AndroidDriver) getAppiumDriver();
+        WebElement button = driver.findElement(MobileBy.AndroidUIAutomator(
+                "new UiSelector().description(\"" + text + "\")"));
+
+        assertTrue(button.isDisplayed());
+        assertTrue(button.isEnabled());
+        button.click();
+
+    }
 
 
 }

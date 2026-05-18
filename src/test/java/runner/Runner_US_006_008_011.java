@@ -11,9 +11,12 @@ import org.junit.runner.RunWith;
         glue = {"stepDefinitions"},
         //tags = "@006",
         //tags = "@008V1",
-        //tags = "@008V2",
+        tags = "@008V2",
         //tags = "@008V3",
-        tags = "@008V4",
+        //tags = "@008V4",
+        //tags = "@011",
+        //tags = "@008V3",
+
         dryRun =false
 
 

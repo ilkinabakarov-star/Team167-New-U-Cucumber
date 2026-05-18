@@ -45,6 +45,11 @@ public class WishListPage {
         assertTrue(signInLoginButton.isDisplayed());
         signInLoginButton.click();
     }
+    public void phoneTextBoxClickAndSendKeys(String phoneNumber) {
+        assertTrue(phoneTextBox.isDisplayed());
+        phoneTextBox.click();
+        phoneTextBox.sendKeys(phoneNumber);
+    }
 
     public void phoneNumberSendTextBox(String phoneNumber, String password) {
         Actions actions = new Actions(getAppiumDriver());
@@ -56,6 +61,38 @@ public class WishListPage {
         // Şifre alanından sonra Tab ile "remember me" checkbox'ına geç
         actions.sendKeys(Keys.TAB).perform();
         signInLoginClick();
+    }
+
+    public void Login(String email, String password) {
+        Actions actions = new Actions(getAppiumDriver());
+        phoneTextBoxClickAndSendKeys(ConfigReader.getProperty(email));
+        // Telefon numarası alanından sonra Tab ile şifre alanına geç
+        actions.sendKeys(Keys.TAB).perform();
+        actions.sendKeys(ConfigReader.getProperty(password)).perform();
+        actions.sendKeys(Keys.TAB).perform();
+        actions.sendKeys(Keys.ENTER + "RememberMeCheckBox").perform();
+        driver.navigate().back();
+        ReusableMethods.wait(1);
+        // Şifre alanından sonra Tab ile "remember me" checkbox'ına geç
+       // actions.sendKeys(Keys.TAB).perform();
+        signInLoginClick();
+        ReusableMethods.wait(3);
+
+    }
+
+    public void hataliLogin(String phoneNumber, String password) {
+        Actions actions = new Actions(getAppiumDriver());
+        phoneTextBoxClickAndSendKeys("5335333333");
+        // Telefon numarası alanından sonra Tab ile şifre alanına geç
+        actions.sendKeys(Keys.TAB).perform();
+        actions.sendKeys("alfaromeso").perform();
+        actions.sendKeys(Keys.TAB).perform();
+        ReusableMethods.wait(1);
+        // Şifre alanından sonra Tab ile "remember me" checkbox'ına geç
+        actions.sendKeys(Keys.TAB).perform();
+        driver.navigate().back();
+        signInLoginClick();
+        ReusableMethods.wait(1);
     }
 
 }

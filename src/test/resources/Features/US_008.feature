@@ -3,7 +3,7 @@
 Feature: Kayıtlı bir kullanici olarak şifremi unuttugumda şifre değiştirme işlemi yapabilmek istiyorum
 
 
-  Background: User opens the app
+  Background: Pozitiv test
     * User makes driver adjustments.
   @008V1
   Scenario: Forgot password test
@@ -24,7 +24,7 @@ Feature: Kayıtlı bir kullanici olarak şifremi unuttugumda şifre değiştirme
   Scenario: Negativ test
     * User clicks the button with description "Profile".
     * User clicks the button with description "Sign In".
-    * As a user muss be wrong "email" phone and wrong "password" password Login.
+    * As a user muss be wrong "phone" phone and wrong "password" password Login.
     * Verifies that the text "Sign In" is displayed on the screen.
     * Driver turns off.
 
