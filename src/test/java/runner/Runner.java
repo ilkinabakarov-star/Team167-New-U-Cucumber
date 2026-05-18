@@ -13,15 +13,15 @@ import org.junit.runner.RunWith;
         },
         features = "src/test/resources/Features",
         glue = {"stepDefinitions"},
-        tags = "@US11",
+        tags = "@US024",
         dryRun = false,
         publish = true
 )
 public class Runner {
 
-        // todo  maven repor icin
-        //  testlere baslamadan once
-        //  mvn clean
-        //  test sonrası
-        //  allure serve target/allure-results
+    // todo  maven repor icin
+    //  testlere baslamadan once
+    //  mvn clean
+    //  test sonrası
+    //  allure serve target/allure-results
 }
