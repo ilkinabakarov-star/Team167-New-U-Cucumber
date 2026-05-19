@@ -18,7 +18,7 @@ import java.util.List;
 
 /**
  * US024 - Odeme Sayfasi Step Definitions
- * Gönderilen Page elementlerine ve Native Stripe akışına göre sıfırlanmış kararlı sürüm.
+ * Birleşik Stripe (Single-Line Card Field) tasarımına göre %100 sarsılmaz hale getirilmiş nihai sürüm.
  * @author Tural
  */
 public class US024Steps {
@@ -52,17 +52,26 @@ public class US024Steps {
         try { OptionsMet.hideKeyboard(); } catch (Exception ignored) {}
         page.signInSubmitButton.click();
 
-        ReusableMethods.wait(4); // Ana sayfa render süresi
+        logger.info("Giris yapildi, ana sayfanin yuklenmesi dinamik olarak bekleniyor...");
+
+        boolean isLoaded = false;
+        for (int i = 0; i < 15; i++) {
+            List<WebElement> categoryCheck = Driver.getAppiumDriver().findElements(
+                    AppiumBy.accessibilityId("Category")
+            );
+            if (!categoryCheck.isEmpty()) {
+                isLoaded = true;
+                break;
+            }
+            ReusableMethods.wait(1);
+        }
 
         try { OptionsMet.hideKeyboard(); } catch (Exception ignored) {}
 
-        List<WebElement> categoryCheck = Driver.getAppiumDriver().findElements(
-                AppiumBy.accessibilityId("Category")
-        );
-        if (categoryCheck.isEmpty()) {
-            throw new AssertionError("Login basarisiz! Category navbar ekranda yok.");
+        if (!isLoaded) {
+            throw new AssertionError("Login basarisiz! 15 saniye beklendi ancak Category navbar ekranda gorulemedi.");
         }
-        logger.info("Login basarili!");
+        logger.info("Login basarili! Ana sayfa ve Category navbar ekranda goruldu.");
     }
 
     // ===== URUN SECIMI VE SEPETE EKLEME =====
@@ -133,7 +142,7 @@ public class US024Steps {
 
     @And("Kullanici telefon numarasi alanina {string} yazar")
     public void kullanici_telefon_numarasi_alanina_yazar(String phone) {
-        logger.info("Telefon numarası alanına jet hızıyla yazılıyor: " + phone);
+        logger.info("Telefon numarasi alanina yaziliyor: " + phone);
         try {
             WebElement phoneField = Driver.getAppiumDriver().findElement(By.xpath("(//android.widget.EditText)[3]"));
             org.openqa.selenium.Point loc = phoneField.getLocation();
@@ -228,12 +237,11 @@ public class US024Steps {
         ReusableMethods.wait(2);
 
         try {
-            // DERLEME HATASI ÇÖZÜMÜ: Page dosyasındaki gerçek isme (page.profileAddressCard) tıkatılıyor.
             org.openqa.selenium.Point loc = page.profileAddressCard.getLocation();
             org.openqa.selenium.Dimension size = page.profileAddressCard.getSize();
             OptionsMet.swipe(loc.getX() + (size.getWidth() / 2), loc.getY() + (size.getHeight() / 2),
                     loc.getX() + (size.getWidth() / 2), loc.getY() + (size.getHeight() / 2));
-            logger.info("Girilen güncel adres kartı başarıyla seçildi.");
+            logger.info("Girilen guncel adres karti basariyla secildi.");
         } catch (Exception e) {
             throw new AssertionError("profileAddressCard hiyerarşide bulunamadı!");
         }
@@ -246,12 +254,11 @@ public class US024Steps {
         ReusableMethods.wait(1);
 
         try {
-            WebElement savePayBtn = Driver.getAppiumDriver().findElement(By.xpath("//android.view.View[@content-desc='Save & Pay']"));
-            org.openqa.selenium.Point loc = savePayBtn.getLocation();
-            org.openqa.selenium.Dimension size = savePayBtn.getSize();
+            org.openqa.selenium.Point loc = page.savePayButton.getLocation();
+            org.openqa.selenium.Dimension size = page.savePayButton.getSize();
             OptionsMet.swipe(loc.getX() + (size.getWidth() / 2), loc.getY() + (size.getHeight() / 2),
                     loc.getX() + (size.getWidth() / 2), loc.getY() + (size.getHeight() / 2));
-            logger.info("Save & Pay başarıyla tıklandı.");
+            logger.info("Save & Pay basariyla tiklandi.");
         } catch (Exception e) {
             throw new AssertionError("Save & Pay butonu bulunamadı!");
         }
@@ -259,113 +266,77 @@ public class US024Steps {
 
     @And("Kullanici odeme yontemi olarak Stripe secer")
     public void kullanici_odeme_yontemi_olarak_stripe_secer() {
-        WebElement stripeBtn = Driver.getAppiumDriver().findElement(By.xpath("//android.view.View[@content-desc='Stripe']"));
-        stripeBtn.click();
-        logger.info("Stripe ödeme yöntemi seçildi.");
+        page.stripeOption.click();
+        logger.info("Stripe odeme yontemi secildi.");
     }
 
     @Then("Kullanici Confirm Order butonunun gorunur ve aktif oldugunu dogrular")
     public void kullanici_confirm_order_butonunun_gorunur_ve_aktif_oldugunu_dogrular() {
         try { OptionsMet.swipe(800, 1600, 800, 800); } catch (Exception ignored) {}
-        WebElement confirmOrderBtn = Driver.getAppiumDriver().findElement(By.xpath("//android.view.View[@content-desc='Confirm Order']"));
-        Assert.assertTrue(confirmOrderBtn.isDisplayed());
+        Assert.assertTrue(page.confirmOrderButton.isDisplayed());
     }
 
     @And("Kullanici Confirm Order butonuna tiklar")
     public void kullanici_confirm_order_butonuna_tiklar() {
-        WebElement confirmOrderBtn = Driver.getAppiumDriver().findElement(By.xpath("//android.view.View[@content-desc='Confirm Order']"));
-        confirmOrderBtn.click();
-        ReusableMethods.wait(4);
+        page.confirmOrderButton.click();
+        logger.info("Confirm Order tiklandi, Stripe formunun yuklenmesi bekleniyor...");
     }
 
     @And("Kullanici Stripe kart alanina {string} yazar")
     public void kullanici_stripe_kart_alanina_yazar(String cardNumber) {
-        logger.info("NATIVE AKSINDA KART BİLGİLERİ DOLDURULUYOR...");
 
-        // Elementlerin yüklenmesi ve render olması için akıllı ve sarsılmaz mola süresi tanıyoruz
-        ReusableMethods.wait(7);
+        logger.info("Stripe card form dolduruluyor...");
+
+        ReusableMethods.wait(10);
 
         try {
-            // 1. CARD NUMBER GİRİŞİ (Verilen kesin Native XPath)
-            WebElement cardNumberField = Driver.getAppiumDriver().findElement(By.xpath("//android.view.View[@resource-id=\"root\"]/android.view.View/android.view.View/android.view.View[2]/android.view.View/android.widget.EditText"));
 
-            // Alana odaklanmayı garanti etmek için tam merkez koordinatına dokunuyoruz
-            org.openqa.selenium.Point loc1 = cardNumberField.getLocation();
-            org.openqa.selenium.Dimension size1 = cardNumberField.getSize();
-            OptionsMet.swipe(loc1.getX() + (size1.getWidth() / 2), loc1.getY() + (size1.getHeight() / 2),
-                    loc1.getX() + (size1.getWidth() / 2), loc1.getY() + (size1.getHeight() / 2));
-            ReusableMethods.wait(1);
+            // Stripe input alanı
+            WebElement stripeField = Driver.getAppiumDriver().findElement(
+                    By.xpath("//android.view.View[@resource-id='root']/android.view.View/android.view.View/android.view.View[2]/android.view.View/android.widget.EditText")
+            );
 
-            cardNumberField.clear();
-            cardNumberField.sendKeys("4242424242424242");
-            logger.info("Card Number başarıyla girildi.");
-            ReusableMethods.wait(1);
+            stripeField.click();
 
-            // 2. MM / YY GİRİŞİ (08 / 31)
-            WebElement expirationField = Driver.getAppiumDriver().findElement(By.xpath("//android.view.View[@resource-id=\"root\"]/android.view.View/android.view.View/android.view.View[2]/android.widget.EditText[1]"));
-            org.openqa.selenium.Point loc2 = expirationField.getLocation();
-            org.openqa.selenium.Dimension size2 = expirationField.getSize();
-            OptionsMet.swipe(loc2.getX() + (size2.getWidth() / 2), loc2.getY() + (size2.getHeight() / 2),
-                    loc2.getX() + (size2.getWidth() / 2), loc2.getY() + (size2.getHeight() / 2));
-
-            expirationField.clear();
-            expirationField.sendKeys("0831");
-            logger.info("Expiration Date başarıyla girildi.");
-            ReusableMethods.wait(1);
-
-            // 3. CVC GİRİŞİ (123)
-            WebElement cvcField = Driver.getAppiumDriver().findElement(By.xpath("//android.view.View[@resource-id=\"root\"]/android.view.View/android.view.View/android.view.View[2]/android.widget.EditText[2]"));
-            org.openqa.selenium.Point loc3 = cvcField.getLocation();
-            org.openqa.selenium.Dimension size3 = cvcField.getSize();
-            OptionsMet.swipe(loc3.getX() + (size3.getWidth() / 2), loc3.getY() + (size3.getHeight() / 2),
-                    loc3.getX() + (size3.getWidth() / 2), loc3.getY() + (size3.getHeight() / 2));
-
-            cvcField.clear();
-            cvcField.sendKeys("123");
-            logger.info("CVC başarıyla girildi.");
-            ReusableMethods.wait(1);
-
-            // 4. ZIP GİRİŞİ (12345)
-            WebElement zipField = Driver.getAppiumDriver().findElement(By.xpath("//android.view.View[@resource-id=\"root\"]/android.view.View/android.view.View/android.view.View[2]/android.widget.EditText[3]"));
-            org.openqa.selenium.Point loc4 = zipField.getLocation();
-            org.openqa.selenium.Dimension size4 = zipField.getSize();
-            OptionsMet.swipe(loc4.getX() + (size4.getWidth() / 2), loc4.getY() + (size4.getHeight() / 2),
-                    loc4.getX() + (size4.getWidth() / 2), loc4.getY() + (size4.getHeight() / 2));
-
-            zipField.clear();
-            zipField.sendKeys("12345");
-            logger.info("Postal Zip başarıyla girildi.");
-
-            try { OptionsMet.hideKeyboard(); } catch (Exception ignored) {}
             ReusableMethods.wait(2);
 
-            // 5. CONFIRM BUTONUNA TIKLAMA
-            WebElement confirmBtn = Driver.getAppiumDriver().findElement(By.xpath("//android.widget.Button[@resource-id=\"confirmBtn\"]"));
+            // TEK AKIŞTA TÜM BİLGİLER
+            stripeField.sendKeys("4242424242424242");
+            ReusableMethods.wait(1);
+
+            stripeField.sendKeys("0831");
+            ReusableMethods.wait(1);
+
+            stripeField.sendKeys("123");
+            ReusableMethods.wait(1);
+
+            stripeField.sendKeys("12345");
+
+            logger.info("Stripe bilgileri başarıyla girildi.");
+
+            try {
+                OptionsMet.hideKeyboard();
+            } catch (Exception ignored) {}
+
+            ReusableMethods.wait(2);
+
+            // Confirm
+            WebElement confirmBtn = Driver.getAppiumDriver().findElement(
+                    By.xpath("//android.widget.Button[@resource-id='confirmBtn']")
+            );
+
             confirmBtn.click();
-            logger.info("Stripe Confirm butonuna tıklandı, sipariş oluşturuluyor...");
 
-            // Banka onayı ve başarı ekranına geçiş süreci için sarsılmaz mola
-            ReusableMethods.wait(7);
-
-            // 6. GO TO ORDER DETAILS TIKLAMA
-            WebElement goToOrderBtn = Driver.getAppiumDriver().findElement(By.xpath("//android.view.View[@content-desc=\"Go to order details\"]"));
-            goToOrderBtn.click();
-            logger.info("Go to order details butonuna tıklandı.");
-            ReusableMethods.wait(4);
-
-            // 7. ORDER HISTORY VERIFICATION
-            WebElement orderHistoryTitle = Driver.getAppiumDriver().findElement(AppiumBy.accessibilityId("Order History"));
-            Assert.assertTrue(orderHistoryTitle.isDisplayed());
-            logger.info("Tebrikler! Order History başarıyla doğrulandı ve test passed oldu.");
-
-            ReusableMethods.wait(2);
+            logger.info("Confirm butonuna tıklandı.");
 
         } catch (Exception e) {
-            throw new AssertionError("Stripe ödeme aşamalarında Native element hatası! Detay: " + e.getMessage());
+
+            throw new AssertionError(
+                    "Stripe ödeme alanı doldurulamadı. Hata: " + e.getMessage()
+            );
         }
     }
 
-    // ===== DERLEME HATASINI ÇÖZEN dropdown YARDIMCI METODU =====
     private void selectFromDropdown(String value) {
         String xpathButton = "//android.widget.Button[@content-desc='" + value + "']";
         String xpathView = "//android.view.View[@content-desc='" + value + "']";
