@@ -29,7 +29,8 @@ import java.time.Duration;
 public class US020_HistorySteps {
 
      public static AndroidDriver driver = (AndroidDriver) getAppiumDriver();
-    // private AndroidDriver driver;
+    //  todo burası sprintin ikinci yarisinda acilacak -->
+    //   private AndroidDriver driver;
     LoggerHelper logger = new LoggerHelper();
     public static final String oldPaswordBoxXpath = "//android.widget.FrameLayout[@resource-id=\"android:id/content\"]/android.widget.FrameLayout/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.widget.EditText[1]" ;
     public static final String newPasswordBoxXpath = "//android.widget.FrameLayout[@resource-id=\"android:id/content\"]/android.widget.FrameLayout/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.widget.EditText[2]";
@@ -52,7 +53,8 @@ public class US020_HistorySteps {
     @Given("Kullanici uzerinde {string} yazan butona tiklar")
     public void kullanici_uzerinde_yazan_butona_tiklar(String buttonName) {
 
-        //driver = (AndroidDriver) Driver.getAppiumDriver();
+        // todo --> burası sprintin ikinci yarisinda açılacak
+        //  driver = (AndroidDriver) Driver.getAppiumDriver();
         // todo buttonIsmi belli ise tiklama
         ReusableMethods.wait(3);
         clickButtonByDescription(buttonName);
@@ -63,6 +65,7 @@ public class US020_HistorySteps {
     @Given("Kullanici phoneBox kutusuna {string} ile tanımlı telefon numarasini girer")
     public void kullanici_phone_box_kutusuna_ile_tanımlı_telefon_numarasini_girer(String phoneNumber) {
 
+        // todo  farklı bir method ile xpath girisi
         ReusableMethods.wait(3);
         WebElement phoneBox = getAppiumDriver().findElement(By.xpath(phoneBoxXpath));
         phoneBox.click();
@@ -75,6 +78,7 @@ public class US020_HistorySteps {
     @Given("Kullanici passwordBox kutusuna {string} degerini girer")
     public void kullanici_password_box_kutusuna_degerini_girer(String password) {
 
+        // todo android icinde actions ile alt satıra gecme
         Actions actions = new Actions(getAppiumDriver());
         actions.sendKeys(Keys.TAB).perform();
         actions.sendKeys(password).perform();
@@ -87,6 +91,7 @@ public class US020_HistorySteps {
     @Given("Kullanici {string} yazan butona tiklar")
     public void kullanici_yazan_butona_tiklar(String buttonName) {
 
+        // todo ismi bilinen butona normal tıklama
         ReusableMethods.wait(3);
         WebElement signInButton = getAppiumDriver().findElement(By.xpath("(//android.view.View[@content-desc=\"Sign In\"])[2]"));
         signInButton.click();
@@ -97,6 +102,7 @@ public class US020_HistorySteps {
     @When("Kullanici {string} ve {string} degerleri ile giris yapar")
     public void kullaniciVeDegerleriIleGirisYapar(String phoneNumber, String password ) {
 
+        // todo historyPage sayfasindaki loginmethod ile giris
         loginWithPhoneNumber(phoneNumber, password);
         logger.info("Kullanici " + phoneNumber + " ve " + password + " degerleri ile giris yapar");
 
@@ -226,10 +232,12 @@ public class US020_HistorySteps {
         logger.info("History kullanicisi " + phoneNumber + " ve " + passwword+" degerleri ile giris yapar");
 
     }
+
     @Given("History kullanicisi {string} ve {string} fiyati {string} olan urune tiklar")
     public void history_kullanicisi_ve_fiyati_olan_urune_tiklar(String productName, String reviewCount, String price) {
 
         // todo 3 farklı degeri bilinen urune tiklama islemi
+        //  bir method olarak sprint sonunda reausable icine eklenecek
         ReusableMethods.wait(3);
         System.out.println("🛒 Ürün aranıyor: " + productName + " | Yorum: " + reviewCount + " | Fiyat: " + price);
 
@@ -291,6 +299,7 @@ public class US020_HistorySteps {
 
 
     }
+
     @Given("History kullanicisi ekrani {int}, {int}, {int}, {int} noktasina kaydirir")
     public void history_kullanicisi_ekrani_noktasina_kaydirir(Integer x, Integer y, Integer endX, Integer endY) throws InvalidMidiDataException {
 
@@ -300,13 +309,13 @@ public class US020_HistorySteps {
         ReusableMethods.wait(2);
         logger.info("History kullanicisi ekrani "+ x+y + "noktalarindan" + endX+endY +"noktalarina kaydirir");
 
-
     }
+
     @Given("History kullanicisi bounds degerleri ile {string} butonuna tiklar")
     public void history_kullanicisi_bounds_degerleri_ile_butonuna_tiklar(String elementName) {
         String bounds;
         switch (elementName) {
-            case "Profile":  // DÜZELTİLDİ: "Profil" yerine "Profile"
+            case "Profile":
                 bounds = "[1152,2805][1440,3036]";
                 break;
             case "Sign In":
@@ -330,7 +339,7 @@ public class US020_HistorySteps {
             case "Proceed to Checkout":
                 bounds = "[64,2373][1376,2556]";
                 break;
-            case "Shooping Adress":  // DİKKAT: Feature'da "Shooping Adress" yazıyor (typo mu?)
+            case "Shooping Adress":  // todo  DİKKAT: Feature'da "Shooping Adress" yazıyor (typo mu?)
                 bounds = "[64,782][1376,1330]";
                 break;
             case "Save & Pay":
@@ -352,6 +361,7 @@ public class US020_HistorySteps {
         ReturnRequestPage.clickOnCenterOfBounds(Driver.getAppiumDriver(), bounds);
 
     }
+
     @Given("History kullanicisi ekrani {string} butonuna kaydirir")
     public void history_kullanicisi_ekrani_butonuna_kaydirir(String description) {
 
@@ -359,14 +369,16 @@ public class US020_HistorySteps {
         logger.info("History kullanicisi ekrani " + description + " butonuna kaydirir");
 
     }
+
     @Given("History kullanicisi kart bilgilerini girer")
     public void history_kullanicisi_kart_bilgilerini_girer() {
 
-        // Dinamik bekleme ile elementlerin hazır olmasını bekle
+       // todo sayfa degisiyor yuklenmesi zaman alıyor sayfanın yuklenmesini bekle
         WebDriverWait wait = new WebDriverWait(getAppiumDriver(), Duration.ofSeconds(15));
 
+        // todo odeme bilgileri alanında locate almak adım adım olarak yapılmalı
         try {
-            // Kart numarası - daha esnek bir locator önerisi
+            // todo cartNumberField
             WebElement cardNumberField = wait.until(ExpectedConditions.elementToBeClickable(
                     By.xpath("//android.widget.EditText[contains(@text, 'Card number') or @index='0']")
             ));
@@ -374,7 +386,7 @@ public class US020_HistorySteps {
             cardNumberField.clear();
             cardNumberField.sendKeys("4242424242424242");
 
-            // Son kullanma tarihi
+            // todo dateField
             WebElement dateField = wait.until(ExpectedConditions.elementToBeClickable(
                     By.xpath("//android.widget.EditText[contains(@text, 'MM/YY') or @index='1']")
             ));
@@ -382,7 +394,7 @@ public class US020_HistorySteps {
             dateField.clear();
             dateField.sendKeys("1228");
 
-            // CVC
+            // todo cvc field
             WebElement cvcField = wait.until(ExpectedConditions.elementToBeClickable(
                     By.xpath("//android.widget.EditText[contains(@text, 'CVC') or @index='2']")
             ));
@@ -390,7 +402,7 @@ public class US020_HistorySteps {
             cvcField.clear();
             cvcField.sendKeys("321");
 
-            // Posta kodu
+            // todo zipFiled
             WebElement zipField = wait.until(ExpectedConditions.elementToBeClickable(
                     By.xpath("//android.widget.EditText[contains(@text, 'ZIP') or @index='3']")
             ));
