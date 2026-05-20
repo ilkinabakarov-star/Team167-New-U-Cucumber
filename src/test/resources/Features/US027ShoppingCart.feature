@@ -2,7 +2,7 @@
 
   Feature:
 
-    @createOrder
+    @createOrderXyz
     Scenario:
       * History kullanicisi test ortamini olusturur
       * History kullanicisi "Profile" yazan butona tiklar
