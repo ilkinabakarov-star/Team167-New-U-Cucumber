@@ -339,7 +339,7 @@ public class US020_HistorySteps {
             case "Proceed to Checkout":
                 bounds = "[64,2373][1376,2556]";
                 break;
-            case "Shooping Adress":  // todo  DİKKAT: Feature'da "Shooping Adress" yazıyor (typo mu?)
+            case "Shooping Adress":
                 bounds = "[64,782][1376,1330]";
                 break;
             case "Save & Pay":
@@ -420,4 +420,13 @@ public class US020_HistorySteps {
     }
 
     // todo sipariş olusturma adimlari sonu
+
+    @When("History kullanicisi {string} bounds degerlerine sahip buttona tiklar")
+    public void historyKullanicisiBoundsDegerlerineSahipButtonaTiklar(String arg0) {
+
+
+
+    }
+
+
 }
