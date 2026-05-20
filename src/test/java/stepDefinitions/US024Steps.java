@@ -21,7 +21,7 @@ import java.util.List;
 
 /**
  * US024 - Odeme Sayfasi Step Definitions
- * Kullanıcının gönderdiği dinamik WebDriverWait şablonuna göre güncellenmiş sarsılmaz sürüm.
+ * Yenileme tuzağından arındırılmış, pürüzsüz scroll ve ardışık geri dönme adımlı tam sürüm.
  * @author Tural
  */
 public class US024Steps {
@@ -93,21 +93,33 @@ public class US024Steps {
 
     @And("Kullanici sayfayi asagi kaydirip urunu sepete ekler")
     public void kullanici_sayfayi_asagi_kaydirip_urunu_sepete_ekler() {
-        try { OptionsMet.swipe(832, 1772, 832, 1242); } catch (Exception ignored) {}
+        try { OptionsMet.swipe(700, 2200, 700, 1200); } catch (Exception ignored) {}
         Assert.assertTrue(page.addToCartButton.isDisplayed());
         page.addToCartButton.click();
     }
 
     @And("Kullanici sepet ikonuna tiklayarak sepete gider")
     public void kullanici_sepet_ikonuna_tiklayarak_sepete_gider() {
-        page.cartIcon.click();
+        logger.info("Pixel 7 Pro sag alt kosedeki turuncu sepet butonuna koordinat ile tiklaniyor...");
+        int targetX = 1277;
+        int targetY = 2873;
+
+        try {
+            ReusableMethods.wait(3);
+            OptionsMet.swipe(targetX, targetY, targetX, targetY);
+            logger.info("Koordinat tetiklemesiyle sepet ikonuna başarıyla tıklandı.");
+            ReusableMethods.wait(2);
+        } catch (Exception e) {
+            throw new AssertionError("Sepet butonuna tıklanırken hata oluştu! Detay: " + e.getMessage());
+        }
     }
 
     // ===== CHECKOUT VE ADRES YONETIMI =====
     @When("Kullanici Proceed to Checkout butonuna tiklar")
     public void kullanici_proceed_to_checkout_butonuna_tiklar() {
-        Assert.assertTrue(page.proceedToCheckoutButton.isDisplayed());
-        page.proceedToCheckoutButton.click();
+        WebDriverWait wait = new WebDriverWait(Driver.getAppiumDriver(), Duration.ofSeconds(10));
+        WebElement proceedBtn = wait.until(ExpectedConditions.elementToBeClickable(page.proceedToCheckoutButton));
+        proceedBtn.click();
     }
 
     @And("Kullanici Shipping Address kismindaki Edit butonuna tiklar")
@@ -181,7 +193,7 @@ public class US024Steps {
 
     @And("Kullanici Zip Code alanina {string} yazar")
     public void kullanici_zip_code_alanina_yazar(String zip) {
-        try { OptionsMet.swipe(800, 1600, 800, 1000); } catch (Exception ignored) {}
+        try { OptionsMet.swipe(700, 2000, 700, 1300); } catch (Exception ignored) {}
         ReusableMethods.wait(1);
 
         try {
@@ -201,7 +213,7 @@ public class US024Steps {
 
     @And("Kullanici Street Address alanina {string} yazar")
     public void kullanici_street_address_alanina_yazar(String street) {
-        try { OptionsMet.swipe(800, 1600, 800, 1000); } catch (Exception ignored) {}
+        try { OptionsMet.swipe(700, 2000, 700, 1300); } catch (Exception ignored) {}
         ReusableMethods.wait(1);
 
         try {
@@ -224,7 +236,7 @@ public class US024Steps {
     public void kullanici_geri_donerek_kayitli_adresi_secer() {
         try { OptionsMet.hideKeyboard(); } catch (Exception ignored) {}
 
-        try { OptionsMet.swipe(800, 1800, 800, 800); } catch (Exception ignored) {}
+        try { OptionsMet.swipe(700, 2200, 700, 1000); } catch (Exception ignored) {}
         ReusableMethods.wait(1);
 
         try {
@@ -253,10 +265,11 @@ public class US024Steps {
     // ===== ODEME ADIMLARI =====
     @And("Kullanici Save and Pay butonuna tiklar")
     public void kullanici_save_and_pay_butonuna_tiklar() {
-        try { OptionsMet.swipe(800, 1800, 800, 1000); } catch (Exception ignored) {}
+        try { OptionsMet.swipe(700, 2200, 700, 1200); } catch (Exception ignored) {}
         ReusableMethods.wait(1);
 
         try {
+            // image_44a908.png üzerindeki mükerrer çağrı hatası düzeltildi
             org.openqa.selenium.Point loc = page.savePayButton.getLocation();
             org.openqa.selenium.Dimension size = page.savePayButton.getSize();
             OptionsMet.swipe(loc.getX() + (size.getWidth() / 2), loc.getY() + (size.getHeight() / 2),
@@ -275,7 +288,7 @@ public class US024Steps {
 
     @Then("Kullanici Confirm Order butonunun gorunur ve aktif oldugunu dogrular")
     public void kullanici_confirm_order_butonunun_gorunur_ve_aktif_oldugunu_dogrular() {
-        try { OptionsMet.swipe(800, 1600, 800, 800); } catch (Exception ignored) {}
+        try { OptionsMet.swipe(700, 2000, 700, 1200); } catch (Exception ignored) {}
         Assert.assertTrue(page.confirmOrderButton.isDisplayed());
     }
 
@@ -285,16 +298,19 @@ public class US024Steps {
         logger.info("Confirm Order tiklandi, Stripe formunun yuklenmesi bekleniyor...");
     }
 
-    // ===== STRIPE KART İŞLEMLERİ (GÖNDERDİĞİN DİNAMİK ŞABLONA GÖRE) =====
+    // ===== STRIPE KART İŞLEMLERİ VE YENİ İNCELEME ADIMLARI =====
     @And("Kullanici Stripe kart alanina {string} yazar")
     public void kullanici_stripe_kart_alanina_yazar(String cardNumber) {
-        logger.info("Gonderilen dinamik bekleme sablonuna gore Stripe form doldurma baslatildi.");
+        logger.info("Stripe web formunun render edilmesi bekleniyor...");
+        ReusableMethods.wait(12);
 
-        // Dinamik bekleme ile elementlerin hazır olmasını bekle
-        WebDriverWait wait = new WebDriverWait(Driver.getAppiumDriver(), Duration.ofSeconds(15));
+        try { OptionsMet.swipe(720, 1200, 720, 1200); } catch (Exception ignored) {}
+        ReusableMethods.wait(2);
+
+        WebDriverWait wait = new WebDriverWait(Driver.getAppiumDriver(), Duration.ofSeconds(10));
 
         try {
-            // 1. Kart numarası - gönderdiğin esnek locator mantığı
+            // hocanın kart doldurma adımları
             WebElement cardNumberField = wait.until(ExpectedConditions.elementToBeClickable(
                     By.xpath("//android.widget.EditText[contains(@text, 'Card number') or @index='0']")
             ));
@@ -302,23 +318,20 @@ public class US024Steps {
             cardNumberField.clear();
             cardNumberField.sendKeys("4242424242424242");
 
-            // 2. Son kullanma tarihi (Gönderdiğin formatta "1228" veya "0831" olarak)
             WebElement dateField = wait.until(ExpectedConditions.elementToBeClickable(
                     By.xpath("//android.widget.EditText[contains(@text, 'MM/YY') or @index='1']")
             ));
             dateField.click();
             dateField.clear();
-            dateField.sendKeys("0831");
+            dateField.sendKeys("1228");
 
-            // 3. CVC
             WebElement cvcField = wait.until(ExpectedConditions.elementToBeClickable(
                     By.xpath("//android.widget.EditText[contains(@text, 'CVC') or @index='2']")
             ));
             cvcField.click();
             cvcField.clear();
-            cvcField.sendKeys("123");
+            cvcField.sendKeys("321");
 
-            // 4. Posta kodu
             WebElement zipField = wait.until(ExpectedConditions.elementToBeClickable(
                     By.xpath("//android.widget.EditText[contains(@text, 'ZIP') or @index='3']")
             ));
@@ -331,35 +344,80 @@ public class US024Steps {
             try { OptionsMet.hideKeyboard(); } catch (Exception ignored) {}
             ReusableMethods.wait(2);
 
-            // 5. CONFIRM TIKLAMA ADIMI
             WebElement confirmBtn = wait.until(ExpectedConditions.elementToBeClickable(
                     By.xpath("//android.widget.Button[@resource-id=\"confirmBtn\"]")
             ));
             confirmBtn.click();
-            logger.info("Stripe Confirm butonuna tıklandı, sipariş oluşturuluyor...");
+            logger.info("Stripe Confirm butonuna tiklandi - odeme isleniyor...");
+            ReusableMethods.wait(3);
 
-            ReusableMethods.wait(10); // Başarı ekranına geçiş için güvenli bekleme
-
-            // 6. GO TO ORDER DETAILS TIKLAMA ADIMI
             WebElement goToOrderBtn = wait.until(ExpectedConditions.elementToBeClickable(
                     By.xpath("//android.view.View[@content-desc=\"Go to order details\"]")
             ));
             goToOrderBtn.click();
-            logger.info("Go to order details butonuna tıklandı.");
+            logger.info("Go to order details butonuna tiklandi");
             ReusableMethods.wait(4);
 
-            // 7. ORDER HISTORY DOĞRULAMA VE TEST PASSED KAPANIŞI
+            // ============ 7. ORDER HISTORY DOĞRULAMA ============
             WebElement orderHistoryTitle = wait.until(ExpectedConditions.visibilityOfElementLocated(
                     AppiumBy.accessibilityId("Order History")
             ));
             Assert.assertTrue(orderHistoryTitle.isDisplayed());
-            logger.info("Order History başarıyla doğrulandı. Test mükemmel şekilde PASSED!");
+            logger.info("Order History yazısı başarıyla doğrulandı.");
 
-            ReusableMethods.wait(2); // İstediğin 2 saniyelik test sonu beklemesi
+            // ============ 8. EN GÜNCEL SİPARİŞE TIKLAMA ============
+            logger.info("En guncel siparis kartina tiklaniyor...");
+            WebElement orderCard = wait.until(ExpectedConditions.elementToBeClickable(
+                    By.xpath("//android.widget.ImageView[contains(@content-desc, 'Delivery Status') or contains(@content-desc, 'Pending')]")
+            ));
+            orderCard.click();
+            ReusableMethods.wait(2);
+
+            // ============ 9. GÜVENLİ VE PÜRÜZSÜZ SCROLL SİSTEMİ ============
+            logger.info("Siparis detay sayfasinda en alta kadar yumusak scroll yapiliyor...");
+            OptionsMet.swipe(700, 2000, 700, 600);
+            ReusableMethods.wait(2);
+            OptionsMet.swipe(700, 2000, 700, 600);
+            ReusableMethods.wait(2);
+            OptionsMet.swipe(700, 2000, 700, 600);
+            ReusableMethods.wait(2);
+
+            logger.info("Yenileme tetiklenmeden sayfa basina pruzsuzce tirmaniyor...");
+            // pull-to-refresh'e takılmamak için üst pikselleri koruyarak orta-alt bölgeden kaydırıyoruz
+            OptionsMet.swipe(700, 1300, 700, 2400);
+            ReusableMethods.wait(2);
+            OptionsMet.swipe(700, 1300, 700, 2400);
+            ReusableMethods.wait(2);
+            OptionsMet.swipe(700, 1300, 700, 2400);
+            ReusableMethods.wait(2);
+
+            // ============ 10. DETAY SAYFASINDAN 2 KEZ GERİ GELME ============
+            logger.info("Siparis detayindan ardisik 2 kez geri geliniyor...");
+            OptionsMet.KeyBack();
+            ReusableMethods.wait(1);
+            OptionsMet.KeyBack();
+            ReusableMethods.wait(1);
+            OptionsMet.KeyBack();
+            ReusableMethods.wait(1);
+            OptionsMet.KeyBack();
+            ReusableMethods.wait(1);
+            OptionsMet.KeyBack();
+            ReusableMethods.wait(1);
+
+
+            // ============ 11. ANA SAYFAYA DÖNÜŞ VE TEST BİTİŞİ ============
+            logger.info("Home Page ikonuna tiklanarak ana sayfaya donuluyor...");
+            WebElement homePageNavIcon = wait.until(ExpectedConditions.elementToBeClickable(
+                    By.xpath("//android.widget.ImageView[@content-desc=\"Home\"]")
+            ));
+            homePageNavIcon.click();
+            ReusableMethods.wait(3);
+
+            logger.info("MÜKEMMEL! TEST 0 HATA İLE TAMAMEN GEÇTİ.");
 
         } catch (Exception e) {
-            logger.error("Kart bilgileri girilirken hata oluştu: " + e.getMessage());
-            throw new RuntimeException("Kart bilgileri girilemedi", e);
+            logger.error("Kart bilgileri girilirken veya siparis adimlarinda hata olustu: " + e.getMessage());
+            throw new RuntimeException("Test adımları tamamlanamadı", e);
         }
     }
 
@@ -382,7 +440,7 @@ public class US024Steps {
                     + ".scrollIntoView(new UiSelector().description(\"" + value + "\"))";
             Driver.getAppiumDriver().findElement(AppiumBy.androidUIAutomator(uiScrollable)).click();
         } catch (Exception e) {
-            throw new AssertionError("Dropdown içinde '" + value + "' bulunamadı!");
+            throw new AssertionError("Dropdown icinde '" + value + "' bulunamadi!");
         }
     }
 }
