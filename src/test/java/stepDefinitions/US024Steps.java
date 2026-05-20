@@ -8,17 +8,20 @@ import io.cucumber.java.en.When;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import page.US024Page;
 import utilities.Driver;
 import utilities.OptionsMet;
 import utilities.ReusableMethods;
 import utils.LoggerHelper;
 
+import java.time.Duration;
 import java.util.List;
 
 /**
  * US024 - Odeme Sayfasi Step Definitions
- * Birleşik Stripe (Single-Line Card Field) tasarımına göre %100 sarsılmaz hale getirilmiş nihai sürüm.
+ * Kullanıcının gönderdiği dinamik WebDriverWait şablonuna göre güncellenmiş sarsılmaz sürüm.
  * @author Tural
  */
 public class US024Steps {
@@ -282,59 +285,81 @@ public class US024Steps {
         logger.info("Confirm Order tiklandi, Stripe formunun yuklenmesi bekleniyor...");
     }
 
+    // ===== STRIPE KART İŞLEMLERİ (GÖNDERDİĞİN DİNAMİK ŞABLONA GÖRE) =====
     @And("Kullanici Stripe kart alanina {string} yazar")
     public void kullanici_stripe_kart_alanina_yazar(String cardNumber) {
+        logger.info("Gonderilen dinamik bekleme sablonuna gore Stripe form doldurma baslatildi.");
 
-        logger.info("Stripe card form dolduruluyor...");
-
-        ReusableMethods.wait(10);
+        // Dinamik bekleme ile elementlerin hazır olmasını bekle
+        WebDriverWait wait = new WebDriverWait(Driver.getAppiumDriver(), Duration.ofSeconds(15));
 
         try {
+            // 1. Kart numarası - gönderdiğin esnek locator mantığı
+            WebElement cardNumberField = wait.until(ExpectedConditions.elementToBeClickable(
+                    By.xpath("//android.widget.EditText[contains(@text, 'Card number') or @index='0']")
+            ));
+            cardNumberField.click();
+            cardNumberField.clear();
+            cardNumberField.sendKeys("4242424242424242");
 
-            // Stripe input alanı
-            WebElement stripeField = Driver.getAppiumDriver().findElement(
-                    By.xpath("//android.view.View[@resource-id='root']/android.view.View/android.view.View/android.view.View[2]/android.view.View/android.widget.EditText")
-            );
+            // 2. Son kullanma tarihi (Gönderdiğin formatta "1228" veya "0831" olarak)
+            WebElement dateField = wait.until(ExpectedConditions.elementToBeClickable(
+                    By.xpath("//android.widget.EditText[contains(@text, 'MM/YY') or @index='1']")
+            ));
+            dateField.click();
+            dateField.clear();
+            dateField.sendKeys("0831");
 
-            stripeField.click();
-            stripeField.clear();
+            // 3. CVC
+            WebElement cvcField = wait.until(ExpectedConditions.elementToBeClickable(
+                    By.xpath("//android.widget.EditText[contains(@text, 'CVC') or @index='2']")
+            ));
+            cvcField.click();
+            cvcField.clear();
+            cvcField.sendKeys("123");
 
+            // 4. Posta kodu
+            WebElement zipField = wait.until(ExpectedConditions.elementToBeClickable(
+                    By.xpath("//android.widget.EditText[contains(@text, 'ZIP') or @index='3']")
+            ));
+            zipField.click();
+            zipField.clear();
+            zipField.sendKeys("12345");
+
+            logger.info("Kart bilgileri başarıyla girildi");
+
+            try { OptionsMet.hideKeyboard(); } catch (Exception ignored) {}
             ReusableMethods.wait(2);
 
-            // TEK AKIŞTA TÜM BİLGİLER
-            stripeField.sendKeys("4242424242424242");
-            ReusableMethods.wait(1);
-
-            stripeField.sendKeys("0831");
-            ReusableMethods.wait(1);
-
-            stripeField.sendKeys("123");
-            ReusableMethods.wait(1);
-
-            stripeField.sendKeys("12345");
-
-            logger.info("Stripe bilgileri başarıyla girildi.");
-
-            try {
-                OptionsMet.hideKeyboard();
-            } catch (Exception ignored) {}
-
-            ReusableMethods.wait(2);
-
-            // Confirm
-            WebElement confirmBtn = Driver.getAppiumDriver().findElement(
-                    By.xpath("//android.widget.Button[@resource-id='confirmBtn']")
-            );
-
+            // 5. CONFIRM TIKLAMA ADIMI
+            WebElement confirmBtn = wait.until(ExpectedConditions.elementToBeClickable(
+                    By.xpath("//android.widget.Button[@resource-id=\"confirmBtn\"]")
+            ));
             confirmBtn.click();
+            logger.info("Stripe Confirm butonuna tıklandı, sipariş oluşturuluyor...");
 
-            logger.info("Confirm butonuna tıklandı.");
+            ReusableMethods.wait(10); // Başarı ekranına geçiş için güvenli bekleme
+
+            // 6. GO TO ORDER DETAILS TIKLAMA ADIMI
+            WebElement goToOrderBtn = wait.until(ExpectedConditions.elementToBeClickable(
+                    By.xpath("//android.view.View[@content-desc=\"Go to order details\"]")
+            ));
+            goToOrderBtn.click();
+            logger.info("Go to order details butonuna tıklandı.");
+            ReusableMethods.wait(4);
+
+            // 7. ORDER HISTORY DOĞRULAMA VE TEST PASSED KAPANIŞI
+            WebElement orderHistoryTitle = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                    AppiumBy.accessibilityId("Order History")
+            ));
+            Assert.assertTrue(orderHistoryTitle.isDisplayed());
+            logger.info("Order History başarıyla doğrulandı. Test mükemmel şekilde PASSED!");
+
+            ReusableMethods.wait(2); // İstediğin 2 saniyelik test sonu beklemesi
 
         } catch (Exception e) {
-
-            throw new AssertionError(
-                    "Stripe ödeme alanı doldurulamadı. Hata: " + e.getMessage()
-            );
+            logger.error("Kart bilgileri girilirken hata oluştu: " + e.getMessage());
+            throw new RuntimeException("Kart bilgileri girilemedi", e);
         }
     }
 
