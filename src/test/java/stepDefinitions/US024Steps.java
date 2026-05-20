@@ -297,6 +297,7 @@ public class US024Steps {
             );
 
             stripeField.click();
+            stripeField.clear();
 
             ReusableMethods.wait(2);
 
