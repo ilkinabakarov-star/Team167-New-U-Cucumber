@@ -9,4 +9,7 @@
       * History kullanicisi "Profile" yazan butona tiklar
       * History kullanicisi "Order History" yazan butona tiklar
       * History kullanicisi "[64,586][1376,1372]" bounds degerlerine sahip buttona tiklar
+      * History kullanicisi ekrani "Cancel Order" yazili butona kaydirir ve tiklar
+      * History kullanicisi OrderHistory sayfasina doner
+      * History kullanicisi anaSayfaya doner alisVeris islemlerine devam eder
 

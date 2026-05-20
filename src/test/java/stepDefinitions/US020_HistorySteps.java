@@ -1,6 +1,7 @@
 package stepDefinitions;
 
 import io.appium.java_client.AppiumBy;
+import io.appium.java_client.android.Activity;
 import io.appium.java_client.android.AndroidDriver;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
@@ -20,6 +21,7 @@ import javax.sound.midi.InvalidMidiDataException;
 import static page.HistoryPage.*;
 import static page.ReturnRequestPage.swipeButtonByDescription;
 import static utilities.Driver.getAppiumDriver;
+import static utilities.OptionsMet.KeyBack;
 import static utilities.OptionsMet.clickButtonByDescription;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -228,6 +230,7 @@ public class US020_HistorySteps {
     @Given("History kullanicisi {string} ve {string} degerleri ile giris yapar")
     public void history_kullanicisi_ve_degerleri_ile_giris_yapar(String phoneNumber, String passwword) {
 
+        // todo olusturulan method ile giris
         loginWithPhoneNumber(phoneNumber, passwword);
         logger.info("History kullanicisi " + phoneNumber + " ve " + passwword+" degerleri ile giris yapar");
 
@@ -313,6 +316,8 @@ public class US020_HistorySteps {
 
     @Given("History kullanicisi bounds degerleri ile {string} butonuna tiklar")
     public void history_kullanicisi_bounds_degerleri_ile_butonuna_tiklar(String elementName) {
+
+
         String bounds;
         switch (elementName) {
             case "Profile":
@@ -365,6 +370,7 @@ public class US020_HistorySteps {
     @Given("History kullanicisi ekrani {string} butonuna kaydirir")
     public void history_kullanicisi_ekrani_butonuna_kaydirir(String description) {
 
+        // todo ideal kaydirma yontemi
         swipeButtonByDescription(description);
         logger.info("History kullanicisi ekrani " + description + " butonuna kaydirir");
 
@@ -421,12 +427,58 @@ public class US020_HistorySteps {
 
     // todo sipariş olusturma adimlari sonu
 
+
+
+
+    // todo ===================================
+    //  =======================================
+
+
+
+
+
+    // todo siparis iptal islemleri
+
     @When("History kullanicisi {string} bounds degerlerine sahip buttona tiklar")
-    public void historyKullanicisiBoundsDegerlerineSahipButtonaTiklar(String arg0) {
+    public void historyKullanicisiBoundsDegerlerineSahipButtonaTiklar(String bounds) {
 
-
+        // todo bounds degerleri ile tiklama
+        ReusableMethods.wait(1);
+        System.out.println("Tıklanacak elementin bounds değeri: " + bounds);
+        ReturnRequestPage.clickOnCenterOfBounds(Driver.getAppiumDriver(), bounds);
 
     }
 
+    @When("History kullanicisi ekrani {string} yazili butona kaydirir ve tiklar")
+    public void historyKullanicisiEkraniYaziliButonaKaydirirVeTiklar(String elementText) {
+
+        // todo
+        ReusableMethods.wait(2);
+        ReusableMethods.scrollWithUiScrollableContentDescClick(elementText);
+        // todo ==================
+        //  alttaki satiri silme
+        ReusableMethods.wait(5);
+        // todo ==================
+
+    }
+
+    @When("History kullanicisi OrderHistory sayfasina doner")
+    public void historyKullanicisiOrderHistorySayfasinaDoner() {
+
+        // todo keyback ozelligi ile bir onceki sayfaya geri donmek
+        KeyBack();
+        ReusableMethods.wait(2);
+
+    }
+
+    @When("History kullanicisi anaSayfaya doner alisVeris islemlerine devam eder")
+    public void historyKullanicisiAnaSayfayaDonerAlisVerisIslemlerineDevamEder() {
+
+        // todo alttaki kod satirini dikkatli kullan
+        //  her hangi bir anda ana sayfa geri donmek icin gerekli kod
+        //  normalde bu kod pek tavsiye edilmez
+        ((AndroidDriver) driver).startActivity(new Activity("com.wise.querycart", "com.wise.querycart.MainActivity"));
+
+    }
 
 }
