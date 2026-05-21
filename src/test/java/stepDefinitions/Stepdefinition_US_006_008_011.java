@@ -5,6 +5,7 @@ import io.appium.java_client.MobileBy;
 import io.appium.java_client.MobileCommand;
 import io.appium.java_client.android.AndroidDriver;
 import io.cucumber.java.en.Given;
+import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -117,10 +118,6 @@ public class Stepdefinition_US_006_008_011 extends OptionsMet {
         WebElement button = driver.findElement(MobileBy.AndroidUIAutomator(
                 "new UiSelector().description(\"" + text + "\")"));
 
-        String product = "(0  Products Found)";
-        WebElement productFound = driver.findElement(MobileBy.AndroidUIAutomator(
-                "new UiSelector().description(\"" + product + "\")"));
-
         assertTrue(button.isDisplayed());
         assertTrue(button.isEnabled());
         button.click();
@@ -140,6 +137,23 @@ public class Stepdefinition_US_006_008_011 extends OptionsMet {
         ReusableMethods.wait(2);
     }
 
+    @Given("wishlist should contain products.")
+    public void wishlistShouldContainProducts() {
+
+
+            WebElement productCount = driver.findElement(
+                    By.xpath("//android.view.View[contains(@content-desc,'Products Found')]")
+            );
+
+            String text = productCount.getAttribute("content-desc");
+
+            // "(5 Products Found)" -> 5
+            String numberOnly = text.replaceAll("[^0-9]", "");
+
+            int count = Integer.parseInt(numberOnly);
+
+             assertTrue("Wishlist boşdur!",count > 0);
+        }
 
 
 }

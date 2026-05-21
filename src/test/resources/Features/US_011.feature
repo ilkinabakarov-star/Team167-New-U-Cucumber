@@ -29,6 +29,7 @@ Feature: Kayıtlı bir kullanıcı olarak sitede favori listesi oluşturabilmek 
     * User swipe to screen coordinates 484, 2019, 515, 510.
     * User clicks the button with itemName "Nike Air Force 1 Sneakers" and "0 (0  Reviews)" and "$120.00" added WishList.
     * User verifies the "Wishlist" button is viewable and clickable.
+    * wishlist should contain products.
     * Toaster is displayed
     * Driver turns off
 
