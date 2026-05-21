@@ -147,6 +147,8 @@ public class Stepdefinition_US_006_008_011 extends OptionsMet {
 
             String text = productCount.getAttribute("content-desc");
 
+            System.out.println(text);
+
             // "(5 Products Found)" -> 5
             String numberOnly = text.replaceAll("[^0-9]", "");
 

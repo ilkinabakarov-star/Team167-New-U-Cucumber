@@ -10,16 +10,6 @@ import java.time.Duration;
 
 /**
  * US024 - Odeme Sayfasi Page Object
- *
- * User Story:
- *   Kayitli bir kullanici olarak kontrollerini sagladigim siparislerimin
- *   odemesini gerceklestirebilecegim bir odeme sayfasi olmasini istiyorum.
- *
- * Akis:
- *   Login -> Category -> Men -> Adidas Ultraboost -> Scroll + Add to Cart
- *   -> Sepet -> Proceed to Checkout -> Edit Shipping
- *   -> Add New Address -> Form doldur -> Save & Pay -> Stripe -> Confirm Order
- *
  * @author Tural
  */
 public class US024Page {
@@ -32,7 +22,6 @@ public class US024Page {
     }
 
     // ===== LOGIN AKIS ELEMENTLERI =====
-
     @AndroidFindBy(accessibility = "Profile")
     public WebElement profileNavIcon;
 
@@ -52,37 +41,25 @@ public class US024Page {
     public WebElement signInSubmitButton;
 
     // ===== URUN SAYFASI ELEMENTLERI =====
-
     @AndroidFindBy(accessibility = "Category")
     public WebElement categoryNavIcon;
 
     @AndroidFindBy(accessibility = "Men")
     public WebElement menTitle;
 
-    /** Urun detay sayfasindaki White renk secimi */
     @AndroidFindBy(accessibility = "White")
     public WebElement whiteColorOption;
 
-    /** Add To Cart butonu */
     @AndroidFindBy(xpath = "//android.widget.ImageView[@content-desc='Add To Cart']")
     public WebElement addToCartButton;
 
-    /**
-     * Sag alt kosedeki sepet (cart) ikonu - bounds tabanli locator
-     */
     @AndroidFindBy(xpath = "//android.widget.ImageView[@bounds='[1393,2289][1568,2464]']")
     public WebElement cartIcon;
 
     // ===== CHECKOUT ELEMENTLERI =====
-
-    /**
-     * Proceed to Checkout butonu.
-     * Accessibility (content-desc) kullaniliyor - widget type'a bagimli degil.
-     */
     @AndroidFindBy(accessibility = "Proceed to Checkout")
     public WebElement proceedToCheckoutButton;
 
-    /** Shipping Address kismindaki Edit butonu */
     @AndroidFindBy(xpath = "//android.widget.ImageView[@content-desc='Edit']")
     public WebElement shippingAddressEditButton;
 
@@ -90,52 +67,52 @@ public class US024Page {
     public WebElement addNewAddressButton;
 
     // ===== ADRES FORMU ELEMENTLERI =====
-
-    @AndroidFindBy(xpath = "//android.widget.EditText[@index='0']")
+    @AndroidFindBy(xpath = "(//android.widget.EditText)[1]")
     public WebElement fullNameInput;
 
-    @AndroidFindBy(xpath = "//android.widget.EditText[@index='1']")
+    @AndroidFindBy(xpath = "(//android.widget.EditText)[2]")
     public WebElement addressEmailInput;
 
-    /** Telefon alan kodu butonu - tiklama yapinca dropdown acilir */
+    /** Telefon alan kodu butonu (Varsayilan: +1201) */
     @AndroidFindBy(xpath = "//android.widget.ImageView[@content-desc='+1201']")
     public WebElement phoneCountryCodeButton;
 
-    /** Telefon numarasi input alani (3. EditText - dropdown'dan sonraki) */
+    /** Telefon numarasi input - Orijinal path ve sıralı alternatif */
     @AndroidFindBy(xpath = "//android.widget.ScrollView/android.view.View/android.widget.EditText[3]")
     public WebElement phoneNumberInput;
 
-    /** Country dropdown - tiklayinca acilir */
+    @AndroidFindBy(xpath = "(//android.widget.EditText)[3]")
+    public WebElement phoneNumberInputFallback;
+
     @AndroidFindBy(xpath = "//android.view.View[@content-desc='Country']")
     public WebElement countryDropdown;
 
-    /** State dropdown - tiklayinca acilir */
     @AndroidFindBy(xpath = "//android.view.View[@content-desc='State']")
     public WebElement stateDropdown;
 
-    /** City dropdown - tiklayinca acilir */
     @AndroidFindBy(xpath = "//android.view.View[@content-desc='City']")
     public WebElement cityDropdown;
 
-    /** Zip code input - 4. EditText */
+    /** Zip code input - Sıralı veya alternatif indeks yapıları */
     @AndroidFindBy(xpath = "//android.widget.EditText[@index='3']")
     public WebElement zipCodeInput;
 
-    /** Street address input - 5. EditText */
+    @AndroidFindBy(xpath = "(//android.widget.EditText)[4]")
+    public WebElement zipCodeInputFallback;
+
+    /** Street address input - Sıralı veya alternatif indeks yapıları */
     @AndroidFindBy(xpath = "//android.widget.EditText[@index='4']")
     public WebElement streetAddressInput;
 
-    // ===== KAYITLI ADRES SECIMI =====
+    @AndroidFindBy(xpath = "(//android.widget.EditText)[5]")
+    public WebElement streetAddressInputFallback;
 
-    /**
-     * Adres listesinde kayitli adres karti.
-     * Tural Seyidzade adi ve Radhuspladsen 1 sokagini iceren adres.
-     */
+    // ===== KAYITLI ADRES SECIMI =====
+    /** Tural Seyidzade adi ve Radhuspladsen 1 sokagini iceren adres karti */
     @AndroidFindBy(xpath = "//android.widget.ImageView[contains(@content-desc, 'Tural Seyidzade') and contains(@content-desc, 'Radhuspladsen 1')]")
-    public WebElement savedAddressCard;
+    public WebElement profileAddressCard;
 
     // ===== ODEME ELEMENTLERI =====
-
     @AndroidFindBy(xpath = "//android.view.View[@content-desc='Save & Pay']")
     public WebElement savePayButton;
 
@@ -144,4 +121,8 @@ public class US024Page {
 
     @AndroidFindBy(xpath = "//android.view.View[@content-desc='Confirm Order']")
     public WebElement confirmOrderButton;
+
+    /** Stripe Kart Numarasi Giriş Alani */
+    @AndroidFindBy(xpath = "//android.view.View[@resource-id='root']/android.view.View/android.view.View/android.view.View[2]")
+    public WebElement cardNumberInput;
 }

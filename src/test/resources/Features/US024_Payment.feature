@@ -1,21 +1,5 @@
 Feature: US_024 Odeme Sayfasi ve Siparis Tamamlama
 
-  # User Story:
-  # Kayitli bir kullanici olarak kontrollerini sagladigim siparislerimin
-  # odemesini gerceklestirebilecegim bir odeme sayfasi olmasini istiyorum.
-  #
-  # Acceptance Criteria:
-  #   AC1 - Payment Information sayfasinda Select Payment Method menu basligi
-  #         altinda odeme yontemi secilmeli
-  #   AC2 - Stripe Method'da card bilgi formu doldurulup odeme yapilabilmeli
-  #   AC3 - Confirm Order butonu gorunur ve aktif olmali
-  #   AC4 - Siparisin tamamlandigi mesaji goruntulenmeli (sonradan eklenecek)
-  #   AC5 - Siparis detaylari ve fatura goruntulenebilmeli (sonradan eklenecek)
-  #   AC6 - Alisverise devam edilebilmeli (sonradan eklenecek)
-  #
-  # Priority: Highest
-  # Author  : Tural
-
   Background: Kullanici uygulamayi acar
     * Kullanici sürücü ayarlarini yapar
 
@@ -38,6 +22,7 @@ Feature: US_024 Odeme Sayfasi ve Siparis Tamamlama
     # === ADRES FORMU DOLDURMA ===
     When  Kullanici adres formundaki Full Name alanina "Tural Seyidzade" yazar
     And   Kullanici adres formundaki Email alanina "tural.team167@querycart.com" yazar
+    # Yenilenen dropdown mekanizması ile artık aktif:
     And   Kullanici telefon alan kodunu "+1" olarak secer
     And   Kullanici telefon numarasi alanina "5000000000" yazar
     And   Kullanici Country dropdown'undan "Denmark" secer
@@ -55,10 +40,7 @@ Feature: US_024 Odeme Sayfasi ve Siparis Tamamlama
     Then  Kullanici Confirm Order butonunun gorunur ve aktif oldugunu dogrular
     And   Kullanici Confirm Order butonuna tiklar
 
-    # === KART NUMARASI VE SONRASI - YAKINDA EKLENECEK ===
-    # AC2 - Stripe kart formu doldurma
-    # AC4 - Siparis tamamlandi mesaji
-    # AC5 - Siparis detaylari
-    # AC6 - Alisverise devam butonu
+    # === AC2 - STRIPE KART BILGISI ===
+    And   Kullanici Stripe kart alanina "4242 4242 4242 4242" yazar
 
     And   Kullanici surucuyu kapatir
