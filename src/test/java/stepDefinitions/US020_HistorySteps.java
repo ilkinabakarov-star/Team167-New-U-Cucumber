@@ -485,33 +485,35 @@ public class US020_HistorySteps {
     @When("History kullanicisi {string} MyAccount sayfasinda oldugunu dogrular")
     public void historyKullanicisiMyAccountSayfasindaOldugunuDogrular(String userName) {
 
-        // 1. Dinamik XPath'i yine oluşturuyoruz (Feature'dan gelen isme göre)
+        // todo featuredan gelen isimle Dinamik XPath
         String dynamicXpath = String.format("//android.view.View[@content-desc='%s!']", userName);
 
-        // 2. Kısır döngüye girmeden, elementin ekranda GÖRÜNÜR olup olmadığını doğruluyoruz
+        // todo Burada normal asserion islemi kısır donguye girer
+        //  Kısır döngüye girmeden, elementin ekranda GÖRÜNÜR olup olmadığını doğruluyoruz
         boolean isUserPageDisplayed = driver.findElement(By.xpath(dynamicXpath)).isDisplayed();
 
-        // 3. Gerçek assertion: Element ekranda var mı, yok mu?
+        // todo burada boolean degiskeni ile assertion
         Assert.assertTrue("Hata: " + userName + " kullanıcısına ait My Account sayfası/elementi ekranda görünmedi!",
                 isUserPageDisplayed);
 
-        // 4. Team Lead Konsol Raporu
-        System.out.println("✅ Doğrulandı: Burası " + userName + " kullanıcısının MY ACCOUNT sayfasıdır.");
+        // todo assertion basarili ise
+        logger.info("✅ Doğrulandı: Burası " + userName + " kullanıcısının MY ACCOUNT sayfasıdır.");
     }
 
     @When("History kullanicisi {string} yazisinin gorunur oldugunu dogrular")
     public void historyKullanicisiYazisininGorunurOldugunuDogrular(String menuItem) {
 
-        // Dinamik XPath - gelen menuItem parametresini kullan
+        // todo featuredan gelen menu elemaninin ismi ile Dinamik XPath olusturuyoruz
         String dynamicXpath = String.format("//android.view.View[@content-desc='%s']", menuItem);
 
         // Elementi bul
         WebElement element = driver.findElement(By.xpath(dynamicXpath));
 
-        // JUnit assert ile görünürlük kontrolü
+        // todo elementin gorunurlugunu dogrula
         Assert.assertTrue(menuItem + " elementi görünür değil!", element.isDisplayed());
 
-        System.out.println("✓ " + menuItem + " elementi görünür durumda");
+        // todo element gorunur ise log mesajı at
+        logger.info("✓ " + menuItem + " elementi görünür durumda");
 
 
 
