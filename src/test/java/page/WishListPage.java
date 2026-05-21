@@ -4,6 +4,7 @@ import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.Point;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.interactions.PointerInput;
@@ -13,6 +14,7 @@ import utilities.ConfigReader;
 import utilities.Driver;
 import utilities.ReusableMethods;
 
+import javax.sound.midi.InvalidMidiDataException;
 import java.time.Duration;
 import java.util.Arrays;
 
@@ -94,6 +96,28 @@ public class WishListPage {
         signInLoginClick();
         ReusableMethods.wait(1);
     }
+
+
+    public static void swipe(int x, int y, int endX, int endY) throws InvalidMidiDataException {
+        /******  PointerInput ve Sequence Kullanımı: PointerInput ile parmak hareketlerini
+         *      ve Sequence ile bu hareketlerin sırasını tanımlıyoruz.
+         addAction metodunu doğru PointerInput nesnesi üzerinde kullanarak sıraya işlemler ekliyoruz.  ***********/
+        PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+        Point start = new Point(x, y);
+        Point end = new Point(endX, endY);
+        /** Bu sınıflar Selenium WebDriver içinde ekran üzerinde işaretlemeler yapmak için kullanılır.**/
+        Sequence swipe = new Sequence(finger, 0); // 0 or any other index
+
+        swipe.addAction(finger.createPointerMove(Duration.ofMillis(0),
+                PointerInput.Origin.viewport(), start.getX(), start.getY()));
+        swipe.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
+        swipe.addAction(finger.createPointerMove(Duration.ofMillis(1000),
+                PointerInput.Origin.viewport(), end.getX(), end.getY()));
+        swipe.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+
+        getAppiumDriver().perform(Arrays.asList(swipe));
+    }
+
 
 }
 

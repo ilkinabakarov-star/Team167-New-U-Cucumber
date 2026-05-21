@@ -1,6 +1,8 @@
 package stepDefinitions;
 
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.MobileBy;
+import io.appium.java_client.MobileCommand;
 import io.appium.java_client.android.AndroidDriver;
 import io.cucumber.java.en.Given;
 import org.openqa.selenium.JavascriptExecutor;
@@ -12,6 +14,7 @@ import page.WishListPage;
 import utilities.OptionsMet;
 import utilities.ReusableMethods;
 
+import javax.sound.midi.InvalidMidiDataException;
 import java.util.Map;
 
 import static org.junit.Assert.assertTrue;
@@ -114,11 +117,29 @@ public class Stepdefinition_US_006_008_011 extends OptionsMet {
         WebElement button = driver.findElement(MobileBy.AndroidUIAutomator(
                 "new UiSelector().description(\"" + text + "\")"));
 
+        String product = "(0  Products Found)";
+        WebElement productFound = driver.findElement(MobileBy.AndroidUIAutomator(
+                "new UiSelector().description(\"" + product + "\")"));
+
         assertTrue(button.isDisplayed());
         assertTrue(button.isEnabled());
         button.click();
 
     }
+
+    /***US 11   **/
+    @Given("User clicks the button with itemName {string} and {string} and {string} added WishList.")
+    public void user_clicks_the_button_with_item_name_and_and_added_wish_list(String itemName, String reviews, String price) {
+        xPathElementClick(itemName, reviews, price);
+    }
+
+    @Given("User swipe to screen coordinates {int}, {int}, {int}, {int}.")
+    public void user_swipe_to_screen_coordinates(Integer x, Integer y, Integer endX, Integer endY) throws InvalidMidiDataException {
+        ReusableMethods.wait(2);
+        OptionsMet.swipe(x, y, endX, endY);
+        ReusableMethods.wait(2);
+    }
+
 
 
 }
