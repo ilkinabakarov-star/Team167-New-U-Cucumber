@@ -15,6 +15,8 @@ Feature: Kayıtlı bir kullanıcı olarak sitede favori listesi oluşturabilmek 
     * Verifies that the username "Ilkin Abakorov" is displayed on the screen.
     * User verifies the "Wishlist" button is viewable and clickable.
 
+
+
   @011V2
   Scenario: Secilen urunler wishlist /favorite butonundan wishlist listesine eklenebilmelidir.
     * User clicks the button with description "Profile".
@@ -32,6 +34,12 @@ Feature: Kayıtlı bir kullanıcı olarak sitede favori listesi oluşturabilmek 
     * wishlist should contain products.
     * Toaster is displayed
     * Driver turns off
+
+
+
+
+
+
 
 
 

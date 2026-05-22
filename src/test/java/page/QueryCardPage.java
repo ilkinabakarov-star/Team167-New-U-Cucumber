@@ -70,9 +70,9 @@ public class QueryCardPage {
     public WebElement wishquant;
 
 
-    public void Login(String email, String password) {
+    public void Login(String phoneNumber, String password) {
         Actions actions = new Actions(getAppiumDriver());
-        phoneTextBoxClickAndSendKeys(ConfigReader.getProperty(email));
+        phoneTextBoxClickAndSendKeys(ConfigReader.getProperty(phoneNumber));
         // Telefon numarası alanından sonra Tab ile şifre alanına geç
         actions.sendKeys(Keys.TAB).perform();
         actions.sendKeys(ConfigReader.getProperty(password)).perform();
@@ -97,12 +97,6 @@ public class QueryCardPage {
     public void signInLoginClick() {
         assertTrue(signInLoginButton.isDisplayed());
         signInLoginButton.click();
-    }
-
-    public void RememberMeCheckBox(String RememberMeCheckBox) {
-        assertTrue(rememberMeCheckBox.isDisplayed());
-        assertTrue(rememberMeCheckBox.isEnabled());
-        rememberMeCheckBox.click();
     }
 
     public void ForgetPasswordPhoneBox(String phoneNumber) {
@@ -228,9 +222,3 @@ public class QueryCardPage {
 
 
 }
-
-
-
-
-
-
