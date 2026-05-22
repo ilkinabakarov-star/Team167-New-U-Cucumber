@@ -22,3 +22,7 @@
       * History kullanicisi kart bilgilerini girer
       * History kullanicisi bounds degerleri ile "Confirm" butonuna tiklar
 
+
+
+
+
