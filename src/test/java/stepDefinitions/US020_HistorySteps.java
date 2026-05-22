@@ -515,8 +515,5 @@ public class US020_HistorySteps {
         // todo element gorunur ise log mesajı at
         logger.info("✓ " + menuItem + " elementi görünür durumda");
 
-
-
-
     }
 }
