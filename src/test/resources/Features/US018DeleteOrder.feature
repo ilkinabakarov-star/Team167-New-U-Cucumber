@@ -1,7 +1,7 @@
 
 @deleteOrder
   Feature: QueryCart kullanicsi siparis gecmisini inceler
-
+@deleteOrder2
     Scenario: QueryCart kullanicisi olusturdugu siparisi iptal eder
       * History kullanicisi test ortamini olusturur
       * History kullanicisi "Profile" yazan butona tiklar
