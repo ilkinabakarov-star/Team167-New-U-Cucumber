@@ -4,21 +4,25 @@ import io.appium.java_client.AppiumBy;
 import io.appium.java_client.MobileBy;
 import io.appium.java_client.MobileCommand;
 import io.appium.java_client.android.AndroidDriver;
+import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.cucumber.java.en.Given;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.RemoteWebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import page.QueryCardPage;
 import page.WishListPage;
 import utilities.OptionsMet;
 import utilities.ReusableMethods;
 
 import javax.sound.midi.InvalidMidiDataException;
+import java.time.Duration;
 import java.util.Map;
 
 import static org.junit.Assert.assertTrue;
+import static page.WishListPage.rememberMeCheckBox;
+import static page.WishListPage.rememberMeCheckBoxx;
 import static utilities.Driver.getAppiumDriver;
 import static utilities.Driver.quitAppiumDriver;
 
@@ -28,6 +32,7 @@ public class Stepdefinition_US_006_008_011 extends OptionsMet {
     Actions actions = new Actions(getAppiumDriver());
     AndroidDriver driver= (AndroidDriver) getAppiumDriver();
     WishListPage wishListPage = new WishListPage();
+
 
 
 
@@ -46,11 +51,24 @@ public class Stepdefinition_US_006_008_011 extends OptionsMet {
         clickButtonByDescription(description);
 
     }
+
+
+
     @Given("User clicks tap coordinates {int}, {int} Remember me Checkbox.")
-    public void user_clicks_tap_coordinates_remember_me_checkbox(Integer x, Integer y) {
+    public void user_clicks_tap_coordinates_(Integer x, Integer y) {
         ReusableMethods.wait(1);
         OptionsMet.touchDown(x, y);
         ReusableMethods.wait(1);
+       // WishListPage.signInLoginButton.click();
+        //driver.navigate().back();
+    }
+    @Given("User clicks tap Remember me Checkbox.")
+    public void user_clicks_tap_coordinates_remember_me_checkbox() {
+
+
+        rememberMeCheckBox.click();
+
+
     }
 
 

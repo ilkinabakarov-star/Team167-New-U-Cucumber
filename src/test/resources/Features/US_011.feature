@@ -6,6 +6,7 @@ Feature: Kayıtlı bir kullanıcı olarak sitede favori listesi oluşturabilmek 
   Background: User opens the app
     * User makes driver adjustments.
   @011
+  #@011V2
   Scenario: Pozitiv test Manager
     * User clicks the button with description "Profile".
     * User clicks the button with description "Sign In".

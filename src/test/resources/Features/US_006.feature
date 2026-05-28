@@ -4,7 +4,7 @@ Feature: Kayıtlı bir kullanici olarak şifremi unuttugumda şifre değiştirme
 
   Background: User opens the app
     * User makes driver adjustments.
-  @006
+   @011V2
   Scenario: Forgot password test
     * User clicks the button with description "Profile".
     * User clicks the button with description "Sign In".
@@ -18,3 +18,4 @@ Feature: Kayıtlı bir kullanici olarak şifremi unuttugumda şifre değiştirme
     * User clicks the button with description "Profile".
     * Verifies that the username "İlkin" is displayed on the screen.
     * Driver turns off.
+  #@006
